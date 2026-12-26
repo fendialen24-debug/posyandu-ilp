@@ -106,6 +106,10 @@
             <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
             <span class="nav-label">Evaluasi Posyandu</span>
           </button>
+          <button type="button" data-tab="spm" title="Capaian SPM (15–59 thn)" class="nav-tab tab-inactive w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors">
+            <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
+            <span class="nav-label">Capaian SPM</span>
+          </button>
         </nav>
       </div>
 
@@ -205,7 +209,7 @@
     <!-- ================= TAB 1: DASHBOARD & EVALUASI ================= -->
     <section id="tab-dashboard" class="space-y-5">
       <!-- KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -225,22 +229,6 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <p class="text-xs font-medium text-slate-500">Rata-rata Kelengkapan</p>
-              <p id="kpiKelengkapanVal" class="text-2xl font-bold text-slate-900 mt-1">0%</p>
-            </div>
-            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
-              <i data-lucide="check-square" class="w-5 h-5"></i>
-            </div>
-          </div>
-          <p id="kpiKelengkapanSub" class="text-xs text-slate-500 mt-2">Item wajib kartu bantu terisi</p>
-          <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
-            <div id="kpiKelengkapanBar" class="h-full bg-sky-600 rounded-full transition-all" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-2">
-            <div>
               <p class="text-xs font-medium text-slate-500">Pemeriksaan Lengkap 100%</p>
               <p id="kpiLengkapCount" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
             </div>
@@ -254,21 +242,7 @@
           </div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-xs font-medium text-slate-500">Perlu Rujukan Pustu/PKM</p>
-              <p id="kpiRujukCount" class="text-2xl font-bold text-rose-600 mt-1">0</p>
-            </div>
-            <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-              <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-            </div>
-          </div>
-          <p id="kpiRujukSub" class="text-xs text-slate-500 mt-2">Indikasi risiko lintas klaster</p>
-          <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
-            <div id="kpiRujukBar" class="h-full bg-rose-500 rounded-full transition-all" style="width: 0%"></div>
-          </div>
-        </div>
+
       </div>
 
       <!-- Summary per 5 Klaster Cards -->
@@ -279,12 +253,12 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900">Dashboard Hasil Penyakit, Indera, Lansia & Rujukan</h2>
-            <p class="text-xs text-slate-500">Hipertensi (Sis &gt;140) · Diabetes (≥200) · Pra Diabetes (150–199) · Mata · Telinga · Kesimpulan Lansia (AKS & SKILAS) · Dirujuk</p>
+            <p class="text-xs text-slate-500">Hipertensi (Sis &gt;140) · Diabetes (≥200) · PPOK (PUMA) · Hiperlipidemia (Kolesterol &gt;200) · Merokok · Mata · Telinga · Lansia (AKS & SKILAS) · Dirujuk</p>
           </div>
           <span id="diseaseTotalNote" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">0 peserta terfilter</span>
         </div>
 
-        <div id="diseaseSummaryCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        <div id="diseaseSummaryCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5"></div>
 
         <div class="relative h-64 w-full pt-2">
           <canvas id="chartPenyakit"></canvas>
@@ -590,8 +564,16 @@
               <input type="text" id="fNama" required placeholder="Nama peserta" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">NIK (16 digit)</label>
+              <label class="block text-xs font-medium text-slate-700 mb-1">NIK (16 digit — auto isi Tgl Lahir, Usia &amp; JK)</label>
               <input type="text" id="fNik" maxlength="16" placeholder="3509..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Tanggal Lahir</label>
+              <input type="date" id="fTanggalLahir" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-slate-700 mb-1">Alamat (Dusun / RT / RW)</label>
+              <input type="text" id="fAlamat" placeholder="Contoh: Dusun Krajan RT 02 / RW 01" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -708,7 +690,7 @@
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Gula Darah (mg/dL)</label>
                 <input type="number" id="fGdVal" placeholder="GDS/GDP" class="form-track w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-                <p id="fGdClassHint" class="text-[11px] mt-1 font-medium text-slate-400">Normal &lt;150 · Pra 150–199 · DM ≥200</p>
+                <p id="fGdClassHint" class="text-[11px] mt-1 font-medium text-slate-400">Normal &lt;200 · Diabetes ≥200</p>
               </div>
               <div id="wrapHb">
                 <label class="block text-xs font-medium text-slate-700 mb-1">Hb Rematri (mg/dL)</label>
@@ -809,8 +791,44 @@
                 <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-rose-700"><input type="checkbox" id="fRujuk" class="rounded text-rose-600" /> Rujuk Pustu/PKM</label>
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Riwayat Penyakit</label>
-                <input type="text" id="fRiwayatPenyakit" placeholder="Contoh: Hipertensi, DM, Asma / Tidak ada" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <label class="block text-xs font-medium text-slate-700 mb-1">Kolesterol (mg/dL)</label>
+                <input type="number" id="fKolesterol" placeholder="Normal &lt;200 · Hiper &gt;200" class="form-track w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <p id="fKolClassHint" class="text-[11px] mt-1 font-medium text-slate-400">Deteksi dini stroke</p>
+              </div>
+              <div id="wrapMerokok">
+                <label class="block text-xs font-medium text-slate-700 mb-1">Merokok</label>
+                <select id="fMerokok" class="form-track w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <option value="">— Belum —</option>
+                  <option value="Ya">Ya</option>
+                  <option value="Tidak">Tidak</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Gigi Karies</label>
+                <select id="fGigiKaries" class="form-track w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <option value="">— Belum —</option>
+                  <option value="Ya">Ya</option>
+                  <option value="Tidak">Tidak</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Gigi Tanggal</label>
+                <select id="fGigiTanggal" class="form-track w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <option value="">— Belum —</option>
+                  <option value="Tidak">Tidak</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="Lebih">Lebih</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Riwayat Penyakit Dahulu</label>
+                <input type="text" id="fRiwayatPenyakit" placeholder="Contoh: Hipertensi, DM / Tidak ada" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Riwayat Penyakit Saat Ini</label>
+                <input type="text" id="fRiwayatPenyakitSaatIni" placeholder="Contoh: Batuk, nyeri sendi / Tidak ada" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
               </div>
               <div class="sm:col-span-3">
                 <label class="block text-xs font-medium text-slate-700 mb-1">Catatan</label>
@@ -967,6 +985,55 @@
               </tr>
             </thead>
             <tbody id="evaluasiTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB: CAPAIAN SPM USIA PRODUKTIF (15–59 THN) ================= -->
+    <section id="tab-spm" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Capaian SPM Usia Produktif (15–59 Tahun)</h2>
+            <p class="text-xs text-slate-500">Rekap skrining usia 15–59 tahun beserta jumlah sasaran terdeteksi Hipertensi (Sis &gt;140) dan Diabetes (GD ≥200).</p>
+          </div>
+          <span id="spmPeriodBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 self-start sm:self-auto">Desember 2026</span>
+        </div>
+
+        <div id="spmSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5"></div>
+
+        <div class="relative h-64 w-full">
+          <canvas id="chartSpm"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Rincian SPM per Posyandu (Urut Capaian Tertinggi)</h3>
+            <p class="text-xs text-slate-500">Usia 15–59 tahun dari seluruh data pemeriksaan yang terfilter</p>
+          </div>
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchSpmPos" placeholder="Cari Pos (mis. 72A)..." class="w-44 pl-8 pr-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <th class="px-4 py-3">Unit Posyandu</th>
+                <th class="px-3 py-3 text-center">Target (15–59 th)</th>
+                <th class="px-3 py-3 text-center">Terperiksa (15–59 th)</th>
+                <th class="px-3 py-3 text-center">Capaian SPM %</th>
+                <th class="px-3 py-3 text-center">Hipertensi (&gt;140)</th>
+                <th class="px-3 py-3 text-center">Diabetes (≥200)</th>
+                <th class="px-3 py-3 text-center">Hiperlipidemia (&gt;200)</th>
+                <th class="px-3 py-3 text-center">Merokok (Ya)</th>
+              </tr>
+            </thead>
+            <tbody id="spmTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -1225,8 +1292,8 @@ function doPost(e) {
     // 1. MODE MERGE (Anti-Hapus) untuk Data Pemeriksaan
     if (Array.isArray(payload.records)) {
       const headers = [
-        'id','posyanduId','bulan','tanggal','klaster','nama','nik','usia','jk',
-        'riwayatPenyakit','bb','tb','lp','lk','lila','kms','bbu','tbu',
+        'id','posyanduId','bulan','tanggal','klaster','nama','nik','tanggalLahir','usia','jk','alamat','gigiKaries','gigiTanggal',
+        'riwayatPenyakit','riwayatPenyakitSaatIni','kolesterol','merokok','bb','tb','lp','lk','lila','kms','bbu','tbu',
         'perkembangan','imunisasi','asi','vitA','cacing','sistole','diastole',
         'gdVal','hb','heeadsss','mata','telinga','jiwa','pumaStatus','aks',
         'skilasStatus','tbc','edukasi','rujuk','catatan'
@@ -1583,6 +1650,7 @@ function doPost(e) {
       searchPeserta: '',
       searchEvaluasi: '',
       searchTargetPos: '',
+      searchSpmPos: '',
       filterStatusPeserta: 'ALL',
       records: [],
       evaluations: {},
@@ -1590,7 +1658,7 @@ function doPost(e) {
       importBuffer: []
     };
 
-    let charts = { posyandu: null, trend: null, komponen: null, penyakit: null };
+    let charts = { posyandu: null, trend: null, komponen: null, penyakit: null, spm: null };
     let pendingConfirmAction = null;
 
     function loadState() {
@@ -1629,6 +1697,25 @@ function doPost(e) {
     // =========================================================================
     function getPosyanduById(id) {
       return POSYANDU_LIST.find(p => p.id === id) || POSYANDU_LIST[0];
+    }
+
+    function parseNikIndonesia(nikRaw) {
+      const nik = String(nikRaw || '').replace(/\D/g, '');
+      if (nik.length < 12) return null;
+      let dd = parseInt(nik.slice(6, 8), 10);
+      const mm = parseInt(nik.slice(8, 10), 10);
+      const yy = parseInt(nik.slice(10, 12), 10);
+      const jkFull = dd > 40 ? 'PEREMPUAN' : 'LAKI-LAKI';
+      if (dd > 40) dd -= 40;
+      if (dd < 1 || dd > 31 || mm < 1 || mm > 12) return null;
+      const yyyy = yy <= 30 ? (2000 + yy) : (1900 + yy);
+      const tglLahirIso = `${yyyy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      const birth = new Date(yyyy, mm - 1, dd);
+      const now = new Date();
+      let age = now.getFullYear() - birth.getFullYear();
+      const mDiff = now.getMonth() - birth.getMonth();
+      if (mDiff < 0 || (mDiff === 0 && now.getDate() < birth.getDate())) age--;
+      return { tglLahirIso, jkFull, jkShort: jkFull === 'PEREMPUAN' ? 'P' : 'L', usia: Math.max(0, age) };
     }
 
     function detectKlasterFromUsia(usia, rawKlaster = '') {
@@ -1679,7 +1766,15 @@ function doPost(e) {
       }
       const gd = Number(r.gdVal);
       if (gd >= 200) return { label: 'Diabetes', cls: 'bg-rose-50 text-rose-700 border-rose-200' };
-      if (gd >= 150) return { label: 'Pra Diabetes', cls: 'bg-amber-50 text-amber-700 border-amber-200' };
+      return { label: 'Normal', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+    }
+
+    function classifyKolesterol(r) {
+      if (r.kolesterol === null || r.kolesterol === '' || r.kolesterol === undefined || isNaN(Number(r.kolesterol))) {
+        return { label: '', cls: '' };
+      }
+      const kol = Number(r.kolesterol);
+      if (kol > 200) return { label: 'Hiperlipidemia', cls: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200' };
       return { label: 'Normal', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
     }
 
@@ -1763,7 +1858,7 @@ function doPost(e) {
         b.classList.toggle('tab-active', b.dataset.tab === tab);
         b.classList.toggle('tab-inactive', b.dataset.tab !== tab);
       });
-      ['dashboard', 'input', 'peserta', 'target', 'evaluasi'].forEach(id => {
+      ['dashboard', 'input', 'peserta', 'target', 'evaluasi', 'spm'].forEach(id => {
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab);
       });
       document.getElementById('globalFilterBar').classList.toggle('hidden', tab === 'input');
@@ -1813,17 +1908,11 @@ function doPost(e) {
       document.getElementById('kpiCapaianSub').textContent = `${hadir} dari ${target} sasaran · Sisa: ${sisaKpi}`;
       document.getElementById('kpiCapaianBar').style.width = `${capaianPct}%`;
 
-      document.getElementById('kpiKelengkapanVal').textContent = `${avgKelengkapan}%`;
-      document.getElementById('kpiKelengkapanSub').textContent = `${hadir} pemeriksaan tercatat`;
-      document.getElementById('kpiKelengkapanBar').style.width = `${avgKelengkapan}%`;
-
       document.getElementById('kpiLengkapCount').textContent = `${lengkapCount}`;
       document.getElementById('kpiLengkapSub').textContent = `${lengkapPct}% dari peserta hadir`;
       document.getElementById('kpiLengkapBar').style.width = `${lengkapPct}%`;
 
-      document.getElementById('kpiRujukCount').textContent = `${rujukCount}`;
-      document.getElementById('kpiRujukSub').textContent = `${rujukPct}% ditandai rujuk`;
-      document.getElementById('kpiRujukBar').style.width = `${rujukPct}%`;
+
 
       // 5 Klaster Summary Mini-Cards
       const grid = document.getElementById('klasterSummaryGrid');
@@ -1863,8 +1952,13 @@ function doPost(e) {
       const tdHT = recs.filter(r => classifyTD(r).label === 'Hipertensi').length;
       const tdNorm = recs.filter(r => classifyTD(r).label === 'Normal').length;
       const gdDM = recs.filter(r => classifyGD(r).label === 'Diabetes').length;
-      const gdPra = recs.filter(r => classifyGD(r).label === 'Pra Diabetes').length;
       const gdNorm = recs.filter(r => classifyGD(r).label === 'Normal').length;
+      const ppokCuriga = recs.filter(r => r.pumaStatus === 'Curiga').length;
+      const ppokNorm = recs.filter(r => r.pumaStatus === 'Normal').length;
+      const kolHiper = recs.filter(r => classifyKolesterol(r).label === 'Hiperlipidemia').length;
+      const kolNorm = recs.filter(r => classifyKolesterol(r).label === 'Normal').length;
+      const merokokYa = recs.filter(r => String(r.merokok || '').toLowerCase() === 'ya').length;
+      const merokokTdk = recs.filter(r => String(r.merokok || '').toLowerCase() === 'tidak').length;
       const mataG = recs.filter(r => r.mata === 'Gangguan').length;
       const mataN = recs.filter(r => r.mata === 'Normal').length;
       const telG = recs.filter(r => r.telinga === 'Gangguan').length;
@@ -1878,35 +1972,50 @@ function doPost(e) {
 
       document.getElementById('diseaseTotalNote').textContent = `${recs.length} peserta terfilter`;
       document.getElementById('diseaseSummaryCards').innerHTML = `
-        <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200">
-          <p class="text-[11px] font-semibold text-rose-800">Hipertensi (&gt;140)</p>
-          <p class="text-xl font-bold text-rose-700 mt-0.5">${tdHT}</p>
-          <p class="text-[10px] text-rose-600/80 mt-0.5">Normal: ${tdNorm}</p>
+        <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">
+          <p class="text-[10px] font-semibold text-rose-800">Hipertensi (&gt;140)</p>
+          <p class="text-lg font-bold text-rose-700 mt-0.5">${tdHT}</p>
+          <p class="text-[10px] text-rose-600/80">Normal: ${tdNorm}</p>
         </div>
-        <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-200">
-          <p class="text-[11px] font-semibold text-orange-800">Diabetes (≥200)</p>
-          <p class="text-xl font-bold text-orange-700 mt-0.5">${gdDM}</p>
-          <p class="text-[10px] text-orange-700/80 mt-0.5">Pra DM (150–199): <strong>${gdPra}</strong> · Normal: ${gdNorm}</p>
+        <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200">
+          <p class="text-[10px] font-semibold text-orange-800">Diabetes (≥200)</p>
+          <p class="text-lg font-bold text-orange-700 mt-0.5">${gdDM}</p>
+          <p class="text-[10px] text-orange-700/80">Normal: ${gdNorm}</p>
         </div>
-        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
-          <p class="text-[11px] font-semibold text-indigo-800">Gangguan Mata</p>
-          <p class="text-xl font-bold text-indigo-700 mt-0.5">${mataG}</p>
-          <p class="text-[10px] text-indigo-600/80 mt-0.5">Normal: ${mataN}</p>
+        <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200">
+          <p class="text-[10px] font-semibold text-sky-900">PPOK (PUMA)</p>
+          <p class="text-lg font-bold text-sky-700 mt-0.5">${ppokCuriga}</p>
+          <p class="text-[10px] text-sky-700/80">Normal: ${ppokNorm}</p>
         </div>
-        <div class="p-3 rounded-xl bg-violet-50/70 border border-violet-200">
-          <p class="text-[11px] font-semibold text-violet-800">Gangguan Telinga</p>
-          <p class="text-xl font-bold text-violet-700 mt-0.5">${telG}</p>
-          <p class="text-[10px] text-violet-600/80 mt-0.5">Normal: ${telN}</p>
+        <div class="p-2.5 rounded-xl bg-fuchsia-50/70 border border-fuchsia-200">
+          <p class="text-[10px] font-semibold text-fuchsia-900">Hiperlipidemia</p>
+          <p class="text-lg font-bold text-fuchsia-700 mt-0.5">${kolHiper}</p>
+          <p class="text-[10px] text-fuchsia-700/80">Normal (&lt;200): ${kolNorm}</p>
         </div>
-        <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200">
-          <p class="text-[11px] font-semibold text-teal-900">Kesimpulan Lansia</p>
-          <p class="text-xl font-bold text-teal-700 mt-0.5">${lRisiko}<span class="text-xs font-medium text-teal-600"> pantau/rujuk</span></p>
-          <p class="text-[10px] text-teal-700/80 mt-0.5">Mandiri: ${lMandiri} · Pantau: ${lPantau} · Rujuk: ${lDamping}</p>
+        <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
+          <p class="text-[10px] font-semibold text-amber-900">Merokok (Ya)</p>
+          <p class="text-lg font-bold text-amber-700 mt-0.5">${merokokYa}</p>
+          <p class="text-[10px] text-amber-700/80">Tidak: ${merokokTdk}</p>
         </div>
-        <div class="p-3 rounded-xl bg-slate-900 text-white">
-          <p class="text-[11px] font-semibold text-slate-300">Sasaran Dirujuk</p>
-          <p class="text-xl font-bold mt-0.5">${totalRujuk}</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Ke Pustu / Puskesmas</p>
+        <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
+          <p class="text-[10px] font-semibold text-indigo-800">Gangguan Mata</p>
+          <p class="text-lg font-bold text-indigo-700 mt-0.5">${mataG}</p>
+          <p class="text-[10px] text-indigo-600/80">Normal: ${mataN}</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-violet-50/70 border border-violet-200">
+          <p class="text-[10px] font-semibold text-violet-800">Gangg. Telinga</p>
+          <p class="text-lg font-bold text-violet-700 mt-0.5">${telG}</p>
+          <p class="text-[10px] text-violet-600/80">Normal: ${telN}</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200">
+          <p class="text-[10px] font-semibold text-teal-900">Lansia Risiko</p>
+          <p class="text-lg font-bold text-teal-700 mt-0.5">${lRisiko}</p>
+          <p class="text-[10px] text-teal-700/80">M:${lMandiri} P:${lPantau} R:${lDamping}</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900 text-white">
+          <p class="text-[10px] font-semibold text-slate-300">Dirujuk</p>
+          <p class="text-lg font-bold mt-0.5">${totalRujuk}</p>
+          <p class="text-[10px] text-slate-400">Pustu / PKM</p>
         </div>
       `;
 
@@ -1914,11 +2023,11 @@ function doPost(e) {
       charts.penyakit = new Chart(document.getElementById('chartPenyakit'), {
         type: 'bar',
         data: {
-          labels: ['Hipertensi (>140)', 'Diabetes (≥200)', 'Pra Diabetes (150–199)', 'Gangguan Mata', 'Gangguan Telinga', 'Lansia Pantau/Rujuk', 'Sasaran Dirujuk'],
+          labels: ['Hipertensi (>140)', 'Diabetes (≥200)', 'PPOK (Curiga)', 'Hiperlipidemia (>200)', 'Merokok (Ya)', 'Gangg. Mata', 'Gangg. Telinga', 'Lansia Pantau/Rujuk', 'Dirujuk'],
           datasets: [{
             label: 'Jumlah Peserta',
-            data: [tdHT, gdDM, gdPra, mataG, telG, lRisiko, totalRujuk],
-            backgroundColor: ['#e11d48', '#ea580c', '#f59e0b', '#4f46e5', '#7c3aed', '#0d9488', '#0f172a'],
+            data: [tdHT, gdDM, ppokCuriga, kolHiper, merokokYa, mataG, telG, lRisiko, totalRujuk],
+            backgroundColor: ['#e11d48', '#ea580c', '#0284c7', '#c026d3', '#d97706', '#4f46e5', '#7c3aed', '#0d9488', '#0f172a'],
             borderRadius: 6,
             barPercentage: 0.65
           }]
@@ -2107,7 +2216,14 @@ function doPost(e) {
         if (r.telinga) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium ${r.telinga === 'Gangguan' ? 'bg-violet-50 text-violet-700 border-violet-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">Telinga: ${r.telinga}</span>`);
         if (r.klaster === 'lansia' && lanRes.label) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-semibold ${lanRes.cls}">Lansia: ${lanRes.label}</span>`);
 
+        const kolRes = classifyKolesterol(r);
+        if (kolRes.label) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-semibold ${kolRes.cls}">Kol: ${kolRes.label} (${r.kolesterol})</span>`);
+        if (r.merokok) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium ${r.merokok === 'Ya' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">Merokok: ${escapeHtml(r.merokok)}</span>`);
+        if (r.pumaStatus) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium ${r.pumaStatus === 'Curiga' ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">PPOK: ${escapeHtml(r.pumaStatus)}</span>`);
         if (r.riwayatPenyakit) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium bg-amber-50 text-amber-800 border-amber-200">Riw: ${escapeHtml(r.riwayatPenyakit)}</span>`);
+        if (r.gigiKaries) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium ${r.gigiKaries === 'Ya' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">Karies: ${escapeHtml(r.gigiKaries)}</span>`);
+        if (r.gigiTanggal) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium bg-slate-50 text-slate-700 border-slate-200">Gigi Tanggal: ${escapeHtml(r.gigiTanggal)}</span>`);
+        if (r.riwayatPenyakitSaatIni) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium bg-orange-50 text-orange-800 border-orange-200">Saat ini: ${escapeHtml(r.riwayatPenyakitSaatIni)}</span>`);
 
         const missText = comp.missItems.length === 0
           ? `<div class="text-[10px] text-emerald-700 font-medium mt-1">Semua ${comp.total} item wajib lengkap</div>`
@@ -2212,6 +2328,103 @@ function doPost(e) {
       }).join('');
     }
 
+    function renderSpmTab() {
+      const mLabel = state.filterBulan === 'ALL' ? 'Semua Bulan (Okt–Des 2026)' : (MONTHS.find(m => m.key === state.filterBulan)?.label || state.filterBulan);
+      document.getElementById('spmPeriodBadge').textContent = mLabel;
+
+      const allBulanRecs = getFilteredRecords(state.filterBulan, state.filterPosyandu, 'ALL');
+      const spmRecs = allBulanRecs.filter(r => {
+        if (r.klaster === 'bbl' || r.klaster === 'balita') return false;
+        const u = Number(r.usia);
+        return !isNaN(u) && u >= 15 && u <= 59;
+      });
+      const totalTargetSpm = getTargetSasaran(state.filterPosyandu, 'dewasa') + getTargetSasaran(state.filterPosyandu, 'remaja');
+      const spmCapPct = totalTargetSpm > 0 ? Math.min(100, Math.round((spmRecs.length / totalTargetSpm) * 100)) : 0;
+      const spmHT = spmRecs.filter(r => classifyTD(r).label === 'Hipertensi').length;
+      const spmDM = spmRecs.filter(r => classifyGD(r).label === 'Diabetes').length;
+      const spmKol = spmRecs.filter(r => classifyKolesterol(r).label === 'Hiperlipidemia').length;
+      const spmRok = spmRecs.filter(r => String(r.merokok || '').toLowerCase() === 'ya').length;
+
+      document.getElementById('spmSummaryCards').innerHTML = `
+        <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200">
+          <p class="text-xs font-semibold text-brand-900">Capaian SPM (15–59 thn)</p>
+          <p class="text-2xl font-bold text-brand-700 mt-1">${spmCapPct}%</p>
+          <p class="text-[11px] text-brand-700/80 mt-0.5">${spmRecs.length} dari ${totalTargetSpm} target (Remaja+Dewasa)</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+          <p class="text-xs font-semibold text-rose-900">Sasaran Hipertensi (&gt;140)</p>
+          <p class="text-2xl font-bold text-rose-700 mt-1">${spmHT}</p>
+          <p class="text-[11px] text-rose-700/80 mt-0.5">${spmRecs.length ? Math.round((spmHT / spmRecs.length) * 100) : 0}% dari usia produktif diperiksa</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200">
+          <p class="text-xs font-semibold text-orange-900">Sasaran Diabetes (≥200)</p>
+          <p class="text-2xl font-bold text-orange-700 mt-1">${spmDM}</p>
+          <p class="text-[11px] text-orange-700/80 mt-0.5">${spmRecs.length ? Math.round((spmDM / spmRecs.length) * 100) : 0}% dari usia produktif diperiksa</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-fuchsia-50/70 border border-fuchsia-200">
+          <p class="text-xs font-semibold text-fuchsia-900">Hiperlipidemia &amp; Merokok</p>
+          <p class="text-2xl font-bold text-fuchsia-700 mt-1">${spmKol} <span class="text-sm font-medium text-amber-700">/ ${spmRok}</span></p>
+          <p class="text-[11px] text-fuchsia-700/80 mt-0.5">Kolesterol &gt;200 / Merokok Ya</p>
+        </div>
+      `;
+
+      if (charts.spm) charts.spm.destroy();
+      charts.spm = new Chart(document.getElementById('chartSpm'), {
+        type: 'bar',
+        data: {
+          labels: ['Target (Remaja+Dewasa)', 'Terperiksa 15–59 thn', 'Hipertensi (>140)', 'Diabetes (≥200)', 'Hiperlipidemia (>200)', 'Merokok (Ya)'],
+          datasets: [{
+            label: 'Jumlah Sasaran',
+            data: [totalTargetSpm, spmRecs.length, spmHT, spmDM, spmKol, spmRok],
+            backgroundColor: ['#64748b', '#0d9488', '#e11d48', '#ea580c', '#c026d3', '#d97706'],
+            borderRadius: 6,
+            barPercentage: 0.65
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+            x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const q = (state.searchSpmPos || '').trim().toLowerCase();
+      const posFiltered = q ? POSYANDU_LIST.filter(p => p.name.toLowerCase().includes(q) || p.id.includes(q)) : POSYANDU_LIST;
+      const rows = posFiltered.map(p => {
+        const pRecs = getFilteredRecords(state.filterBulan, p.id, 'ALL').filter(r => {
+          if (r.klaster === 'bbl' || r.klaster === 'balita') return false;
+          const u = Number(r.usia);
+          return !isNaN(u) && u >= 15 && u <= 59;
+        });
+        const tgt = getTargetSasaran(p.id, 'dewasa') + getTargetSasaran(p.id, 'remaja');
+        const pct = tgt > 0 ? Math.min(100, Math.round((pRecs.length / tgt) * 100)) : 0;
+        return {
+          p, tgt, hadir: pRecs.length, pct,
+          ht: pRecs.filter(r => classifyTD(r).label === 'Hipertensi').length,
+          dm: pRecs.filter(r => classifyGD(r).label === 'Diabetes').length,
+          kol: pRecs.filter(r => classifyKolesterol(r).label === 'Hiperlipidemia').length,
+          rok: pRecs.filter(r => String(r.merokok || '').toLowerCase() === 'ya').length
+        };
+      }).sort((a, b) => (b.pct - a.pct) || (b.hadir - a.hadir) || a.p.name.localeCompare(b.p.name));
+
+      document.getElementById('spmTableBody').innerHTML = rows.map(row => `
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(row.p.name)}</td>
+          <td class="px-3 py-3 text-center text-xs text-slate-700">${row.tgt}</td>
+          <td class="px-3 py-3 text-center font-semibold text-brand-700">${row.hadir}</td>
+          <td class="px-3 py-3 text-center"><span class="inline-flex px-2 py-0.5 rounded-md text-xs font-bold ${row.pct >= 85 ? 'bg-emerald-50 text-emerald-700' : row.pct >= 70 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}">${row.pct}%</span></td>
+          <td class="px-3 py-3 text-center font-semibold text-rose-600">${row.ht}</td>
+          <td class="px-3 py-3 text-center font-semibold text-orange-600">${row.dm}</td>
+          <td class="px-3 py-3 text-center font-semibold text-fuchsia-600">${row.kol}</td>
+          <td class="px-3 py-3 text-center font-semibold text-amber-600">${row.rok}</td>
+        </tr>
+      `).join('');
+    }
+
     function renderEvaluasiTable() {
       const tbody = document.getElementById('evaluasiTableBody');
       const q = (state.searchEvaluasi || '').trim().toLowerCase();
@@ -2220,12 +2433,16 @@ function doPost(e) {
         tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-8 text-center text-sm text-slate-500">Posyandu tidak ditemukan.</td></tr>`;
         return;
       }
-      tbody.innerHTML = filteredList.map(p => {
+      const ranked = filteredList.map(p => {
         const recs = getFilteredRecords(state.filterBulan, p.id);
         const target = getTargetSasaran(p.id, state.filterKlaster);
         const capPct = target > 0 ? Math.min(100, Math.round((recs.length / target) * 100)) : 0;
         const kelPct = recs.length ? Math.round(recs.reduce((a, r) => a + getRecordCompleteness(r).pct, 0) / recs.length) : 0;
         const rujuk = recs.filter(r => r.rujuk).length;
+        return { p, recs, target, capPct, kelPct, rujuk };
+      }).sort((a, b) => (b.capPct - a.capPct) || (b.kelPct - a.kelPct) || a.p.name.localeCompare(b.p.name));
+
+      tbody.innerHTML = ranked.map(({ p, recs, target, capPct, kelPct, rujuk }) => {
         const pred = getPredicate(Math.round((capPct + kelPct) / 2));
         const ev = state.evaluations[`${p.id}_${state.filterBulan}`];
 
@@ -2273,6 +2490,8 @@ function doPost(e) {
       document.getElementById('secDewasaLansia').classList.toggle('hidden', !isDL);
       document.getElementById('secLansiaOnly').classList.toggle('hidden', k !== 'lansia');
       document.getElementById('fUsiaLabel').textContent = k === 'bbl' ? 'Usia (bln)' : 'Usia (thn)';
+      const wrapMrk = document.getElementById('wrapMerokok');
+      if (wrapMrk) wrapMrk.classList.toggle('hidden', isChild);
     }
 
     function readFormDraft() {
@@ -2283,6 +2502,8 @@ function doPost(e) {
         tanggal: document.getElementById('fTanggal').value,
         nama: document.getElementById('fNama').value.trim(),
         nik: document.getElementById('fNik').value.trim(),
+        tanggalLahir: document.getElementById('fTanggalLahir').value,
+        alamat: document.getElementById('fAlamat').value.trim(),
         usia: Number(document.getElementById('fUsia').value) || 0,
         jk: document.getElementById('fJk').value,
         bb: document.getElementById('fBb').value ? Number(document.getElementById('fBb').value) : null,
@@ -2313,6 +2534,11 @@ function doPost(e) {
         edukasi: document.getElementById('fEdukasi').checked,
         rujuk: document.getElementById('fRujuk').checked,
         riwayatPenyakit: document.getElementById('fRiwayatPenyakit').value.trim(),
+        riwayatPenyakitSaatIni: document.getElementById('fRiwayatPenyakitSaatIni').value.trim(),
+        kolesterol: document.getElementById('fKolesterol').value !== '' ? Number(document.getElementById('fKolesterol').value) : null,
+        merokok: (document.getElementById('fKlaster').value === 'bbl' || document.getElementById('fKlaster').value === 'balita') ? '' : document.getElementById('fMerokok').value,
+        gigiKaries: document.getElementById('fGigiKaries').value,
+        gigiTanggal: document.getElementById('fGigiTanggal').value,
         catatan: document.getElementById('fCatatan').value.trim()
       };
     }
@@ -2330,8 +2556,15 @@ function doPost(e) {
 
       const gdC = classifyGD(d);
       const gdEl = document.getElementById('fGdClassHint');
-      gdEl.textContent = gdC.label ? `Hasil: ${gdC.label} (${d.gdVal} mg/dL)` : 'Normal <150 · Pra 150–199 · DM ≥200';
-      gdEl.className = `text-[11px] mt-1 font-semibold ${gdC.label === 'Diabetes' ? 'text-rose-600' : gdC.label === 'Pra Diabetes' ? 'text-amber-600' : gdC.label === 'Normal' ? 'text-emerald-600' : 'text-slate-400'}`;
+      gdEl.textContent = gdC.label ? `Hasil: ${gdC.label} (${d.gdVal} mg/dL)` : 'Normal <200 · Diabetes ≥200';
+      gdEl.className = `text-[11px] mt-1 font-semibold ${gdC.label === 'Diabetes' ? 'text-rose-600' : gdC.label === 'Normal' ? 'text-emerald-600' : 'text-slate-400'}`;
+
+      const kolC = classifyKolesterol(d);
+      const kolEl = document.getElementById('fKolClassHint');
+      if (kolEl) {
+        kolEl.textContent = kolC.label ? `Hasil: ${kolC.label} (${d.kolesterol} mg/dL)` : 'Deteksi dini stroke';
+        kolEl.className = `text-[11px] mt-1 font-semibold ${kolC.label === 'Hiperlipidemia' ? 'text-fuchsia-600' : kolC.label === 'Normal' ? 'text-emerald-600' : 'text-slate-400'}`;
+      }
 
       const lanC = classifyLansia(d);
       const lanEl = document.getElementById('fLansiaClassBadge');
@@ -2365,6 +2598,8 @@ function doPost(e) {
       document.getElementById('fTanggal').value = r.tanggal || `${r.bulan}-15`;
       document.getElementById('fNama').value = r.nama;
       document.getElementById('fNik').value = r.nik || '';
+      document.getElementById('fTanggalLahir').value = r.tanggalLahir || '';
+      document.getElementById('fAlamat').value = r.alamat || '';
       document.getElementById('fUsia').value = r.usia;
       document.getElementById('fJk').value = r.jk || 'P';
       document.getElementById('fBb').value = r.bb ?? '';
@@ -2395,6 +2630,11 @@ function doPost(e) {
       document.getElementById('fEdukasi').checked = !!r.edukasi;
       document.getElementById('fRujuk').checked = !!r.rujuk;
       document.getElementById('fRiwayatPenyakit').value = r.riwayatPenyakit || '';
+      document.getElementById('fRiwayatPenyakitSaatIni').value = r.riwayatPenyakitSaatIni || '';
+      document.getElementById('fKolesterol').value = r.kolesterol ?? '';
+      document.getElementById('fMerokok').value = r.merokok || '';
+      document.getElementById('fGigiKaries').value = r.gigiKaries || '';
+      document.getElementById('fGigiTanggal').value = r.gigiTanggal || '';
       document.getElementById('fCatatan').value = r.catatan || '';
 
       switchTab('input');
@@ -2436,15 +2676,32 @@ function doPost(e) {
       if (!nama || nama.toLowerCase().startsWith('contoh')) return null;
 
       const nik = pickField(rowObj, ['nik']);
+      const nikParsed = parseNikIndonesia(nik);
+      const tglLahirRaw = pickField(rowObj, ['tanggallahir', 'tgllahir']);
+      const tanggalLahir = tglLahirRaw || (nikParsed ? nikParsed.tglLahirIso : '');
       const usiaRaw = pickField(rowObj, ['usia', 'umur', 'umurbulan']);
-      const usia = parseFloat(usiaRaw.replace(/[^\d.]/g, '')) || 0;
+      const usia = parseFloat(usiaRaw.replace(/[^\d.]/g, '')) || (nikParsed ? nikParsed.usia : 0);
       const jkRaw = pickField(rowObj, ['jk', 'jeniskelamin']).toUpperCase();
-      const jk = jkRaw.startsWith('L') ? 'L' : 'P';
+      const jk = jkRaw ? (jkRaw.startsWith('L') ? 'L' : 'P') : (nikParsed ? nikParsed.jkShort : 'P');
       const klasterRaw = pickField(rowObj, ['klaster', 'kelompok']) || sheetName;
       const klaster = detectKlasterFromUsia(usia, klasterRaw);
       const posyanduId = mapPosyanduId(pickField(rowObj, ['posyandu']), defaultPosId);
-      const bulanRaw = pickField(rowObj, ['bulan']);
-      const bulan = /^\d{4}-\d{2}$/.test(bulanRaw) ? bulanRaw : defaultBulan;
+
+      // Parse Tanggal_Pemeriksaan (DD-MM-YYYY atau YYYY-MM-DD) -> otomatis isi bulan YYYY-MM
+      const tglPeriksaRaw = pickField(rowObj, ['tanggalpemeriksaan', 'tglpemeriksaan', 'tanggal', 'tgl']);
+      let bulan = defaultBulan;
+      let tanggalParsed = tglPeriksaRaw || `${defaultBulan}-20`;
+      const dmy = tglPeriksaRaw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+      if (dmy) {
+        bulan = `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}`;
+        tanggalParsed = `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
+      } else if (/^\d{4}-\d{2}-\d{2}/.test(tglPeriksaRaw)) {
+        bulan = tglPeriksaRaw.slice(0, 7);
+        tanggalParsed = tglPeriksaRaw.slice(0, 10);
+      } else {
+        const bulanRaw = pickField(rowObj, ['bulan']);
+        if (/^\d{4}-\d{2}$/.test(bulanRaw)) bulan = bulanRaw;
+      }
 
       const tdRaw = pickField(rowObj, ['tekanandarah', 'td']);
       let sistole = parseFloat(pickField(rowObj, ['sistole', 'sis'])) || null;
@@ -2472,8 +2729,8 @@ function doPost(e) {
 
       return {
         id: 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        posyanduId, bulan, tanggal: pickField(rowObj, ['tanggal', 'tgl']) || `${bulan}-20`,
-        klaster, nama, nik, usia, jk,
+        posyanduId, bulan, tanggal: tanggalParsed,
+        klaster, nama, nik, tanggalLahir, usia, jk, alamat: pickField(rowObj, ['alamat', 'dusun']),
         bb, tb, lp, lk, lila,
         kms: pickField(rowObj, ['kms']),
         bbu: pickField(rowObj, ['bbu']),
@@ -2494,7 +2751,12 @@ function doPost(e) {
         tbc: pickField(rowObj, ['tbc', 'skriningtbc']),
         edukasi: true,
         rujuk: yesCheck(pickField(rowObj, ['rujuk', 'rujukan'])),
-        riwayatPenyakit: pickField(rowObj, ['riwayatpenyakit', 'riwayat', 'penyakit']),
+        riwayatPenyakit: pickField(rowObj, ['riwayatpenyakit', 'riwayatpenyakitdahulu', 'riwayat']),
+        riwayatPenyakitSaatIni: pickField(rowObj, ['riwayatpenyakitsaatini', 'penyakitsaatini']),
+        kolesterol: (() => { const v = pickField(rowObj, ['kolesterol', 'chol', 'deteksidinistroke']); return v !== '' && !isNaN(Number(v)) ? Number(v) : null; })(),
+        merokok: (klaster === 'bbl' || klaster === 'balita') ? '' : (() => { const v = pickField(rowObj, ['merokok', 'rokok']); if (/^(ya|y|iya|1|true)$/i.test(v)) return 'Ya'; if (/^(tidak|tdk|t|0|false)$/i.test(v)) return 'Tidak'; return ''; })(),
+        gigiKaries: (() => { const v = pickField(rowObj, ['gigikaries', 'karies']); if (/^(ya|y|iya|1|true)$/i.test(v)) return 'Ya'; if (/^(tidak|tdk|t|0|false)$/i.test(v)) return 'Tidak'; return ''; })(),
+        gigiTanggal: pickField(rowObj, ['gigitanggal']),
         catatan: pickField(rowObj, ['catatan']) || `Impor: ${sheetName}`
       };
     }
@@ -2665,23 +2927,102 @@ function doPost(e) {
       }
     }
 
+    function buildKlasterSheet(headers, sampleObj, hasMerokok) {
+      const TOTAL_ROWS = 50; // 1 contoh + 49 baris siap isi lengkap dengan rumus
+      const ws = XLSX.utils.aoa_to_sheet([headers]);
+      // Isi baris contoh (baris 2)
+      headers.forEach((h, cIdx) => {
+        if (['Tanggal_Lahir', 'Usia', 'JK'].includes(h)) return;
+        const addr = XLSX.utils.encode_cell({ r: 1, c: cIdx });
+        const val = sampleObj[h] !== undefined ? sampleObj[h] : '';
+        ws[addr] = { t: typeof val === 'number' ? 'n' : 's', v: val };
+        if (h === 'NIK' || h === 'Tanggal_Pemeriksaan') ws[addr].z = '@';
+      });
+
+      // Pasang rumus otomatis baris 2 s.d. 51 untuk Tanggal_Lahir, Usia, dan JK dari NIK (kolom D)
+      const colTglLahir = headers.indexOf('Tanggal_Lahir');
+      const colUsia = headers.indexOf('Usia');
+      const colJk = headers.indexOf('JK');
+      const colNik = headers.indexOf('NIK');
+      for (let r = 1; r <= TOTAL_ROWS; r++) {
+        const er = r + 1;
+        // Format NIK sebagai teks agar 16 digit tidak terpotong Excel
+        const nikAddr = XLSX.utils.encode_cell({ r, c: colNik });
+        if (!ws[nikAddr]) ws[nikAddr] = { t: 's', v: '' };
+        ws[nikAddr].z = '@';
+
+        // Rumus Tanggal_Lahir dari NIK (16 digit)
+        const tlAddr = XLSX.utils.encode_cell({ r, c: colTglLahir });
+        ws[tlAddr] = {
+          t: 'n',
+          f: `IF(LEN(TRIM(D${er}))>=12,DATE(IF(VALUE(MID(TRIM(D${er}),11,2))<=30,2000+VALUE(MID(TRIM(D${er}),11,2)),1900+VALUE(MID(TRIM(D${er}),11,2))),VALUE(MID(TRIM(D${er}),9,2)),IF(VALUE(MID(TRIM(D${er}),7,2))>40,VALUE(MID(TRIM(D${er}),7,2))-40,VALUE(MID(TRIM(D${er}),7,2)))),"")`,
+          z: 'dd-mm-yyyy'
+        };
+        // Rumus Usia (tahun) otomatis dari Tanggal_Lahir
+        const uAddr = XLSX.utils.encode_cell({ r, c: colUsia });
+        ws[uAddr] = {
+          t: 'n',
+          f: `IF(E${er}="","",DATEDIF(E${er},TODAY(),"Y"))`
+        };
+        // Rumus Jenis Kelamin otomatis dari NIK -> LAKI-LAKI atau PEREMPUAN
+        const jkAddr = XLSX.utils.encode_cell({ r, c: colJk });
+        ws[jkAddr] = {
+          t: 's',
+          f: `IF(LEN(TRIM(D${er}))>=8,IF(VALUE(MID(TRIM(D${er}),7,2))>40,"PEREMPUAN","LAKI-LAKI"),"")`
+        };
+      }
+
+      ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: TOTAL_ROWS, c: headers.length - 1 } });
+      ws['!cols'] = headers.map(h => ({ wch: Math.max(14, h.length + 3) }));
+
+      // Pasang dropdown Excel (Data Validation) untuk Merokok, Gigi_Karies, Gigi_Tanggal
+      const dvs = [];
+      const addListDV = (colName, formulaList) => {
+        const idx = headers.indexOf(colName);
+        if (idx < 0) return;
+        const colLetter = XLSX.utils.encode_col(idx);
+        dvs.push({ sqref: `${colLetter}2:${colLetter}${TOTAL_ROWS + 1}`, type: 'list', allowBlank: true, formulas: [formulaList] });
+      };
+      if (hasMerokok) addListDV('Merokok', '"Ya,Tidak"');
+      addListDV('Gigi_Karies', '"Ya,Tidak"');
+      addListDV('Gigi_Tanggal', '"Tidak,1,2,3,Lebih"');
+      ws['!dataValidation'] = dvs;
+      return ws;
+    }
+
     function downloadTemplateXlsx() {
       const wb = XLSX.utils.book_new();
-      const sBbl = XLSX.utils.json_to_sheet([
-        { Posyandu: 'Pos 51', Bulan: '2026-12', Nama: 'By. Ny. Aulia', NIK: '', Usia: 0.5, JK: 'P', Riwayat_Penyakit: 'Tidak ada', BB: 3.2, PB: 49, LK: 34, KMS: 'N', BBU: 'Normal', PBU: 'Normal', Perkembangan: 'L', ASI: 'Ya', Imunisasi: 'HB0', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Template BBL' }
-      ]);
-      const sBal = XLSX.utils.json_to_sheet([
-        { Posyandu: 'Pos 72', Bulan: '2026-12', Nama: 'Raka Putra', NIK: '350921000001', Usia: 3, JK: 'L', Riwayat_Penyakit: 'Asma', BB: 14, TB: 95, KMS: 'N', BBU: 'Normal', TBU: 'Normal', LiLA: 15.5, LK: 48, Perkembangan: 'L', VitA: 'Ya', ObatCacing: 'Ya', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Template Balita & Apras' }
-      ]);
-      const sRem = XLSX.utils.json_to_sheet([
-        { Posyandu: 'Pos 72A', Bulan: '2026-12', Nama: 'Nadia Putri', NIK: '350922000002', Usia: 14, JK: 'P', Riwayat_Penyakit: 'Tidak ada', BB: 46, TB: 155, LP: 70, Sistole: 112, Diastole: 72, Gula_Darah: 95, Hb: 12.2, HEEADSSS: 'Aman', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Template Sekolah & Remaja' }
-      ]);
-      const sDew = XLSX.utils.json_to_sheet([
-        { Posyandu: 'Pos 80', Bulan: '2026-12', Nama: 'Siti Aminah', NIK: '350923000003', Usia: 42, JK: 'P', Riwayat_Penyakit: 'Hipertensi', BB: 60, TB: 156, LP: 82, Sistole: 124, Diastole: 80, Gula_Darah: 105, Mata: 'Normal', Telinga: 'Normal', Jiwa: 'Normal', PUMA: 'Normal', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Template Dewasa' }
-      ]);
-      const sLan = XLSX.utils.json_to_sheet([
-        { Posyandu: 'Pos 92', Bulan: '2026-12', Nama: 'Budi Santoso', NIK: '350924000004', Usia: 65, JK: 'L', Riwayat_Penyakit: 'Hipertensi, DM', BB: 62, TB: 165, LP: 88, Sistole: 142, Diastole: 88, Gula_Darah: 132, Mata: 'Gangguan', Telinga: 'Normal', Jiwa: 'Normal', PUMA: 'Normal', AKS: 'Mandiri', SKILAS: 'Gangguan', TBC: 'Negatif', Rujuk: 'Ya', Catatan: 'Template Lansia' }
-      ]);
+      const baseHead = ['Posyandu', 'Tanggal_Pemeriksaan', 'Nama', 'NIK', 'Tanggal_Lahir', 'Usia', 'JK', 'Alamat'];
+
+      const sBbl = buildKlasterSheet(
+        [...baseHead, 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'PB', 'LK', 'KMS', 'BBU', 'PBU', 'Perkembangan', 'ASI', 'Imunisasi', 'TBC', 'Rujuk', 'Catatan'],
+        { Posyandu: 'Pos 51', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'By. Ny. Aulia', NIK: '3509215512260001', Alamat: 'Dusun Krajan RT 01/01', Riwayat_Penyakit: 'Tidak ada', Riwayat_Penyakit_Saat_Ini: 'Tidak ada', Gigi_Karies: 'Tidak', Gigi_Tanggal: 'Tidak', BB: 3.2, PB: 49, LK: 34, KMS: 'N', BBU: 'Normal', PBU: 'Normal', Perkembangan: 'L', ASI: 'Ya', Imunisasi: 'HB0', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Contoh BBL (hapus jika tidak dipakai)' },
+        false
+      );
+
+      const sBal = buildKlasterSheet(
+        [...baseHead, 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'KMS', 'BBU', 'TBU', 'LiLA', 'LK', 'Perkembangan', 'VitA', 'ObatCacing', 'TBC', 'Rujuk', 'Catatan'],
+        { Posyandu: 'Pos 72', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Raka Putra', NIK: '3509211005230001', Alamat: 'Dusun Timur RT 02/01', Riwayat_Penyakit: 'Asma', Riwayat_Penyakit_Saat_Ini: 'Tidak ada', Gigi_Karies: 'Tidak', Gigi_Tanggal: 'Tidak', BB: 14, TB: 95, KMS: 'N', BBU: 'Normal', TBU: 'Normal', LiLA: 15.5, LK: 48, Perkembangan: 'L', VitA: 'Ya', ObatCacing: 'Ya', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Contoh Balita & Apras' },
+        false
+      );
+
+      const sRem = buildKlasterSheet(
+        [...baseHead, 'Merokok', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'Sistole', 'Diastole', 'Gula_Darah', 'Kolesterol', 'Hb', 'HEEADSSS', 'TBC', 'Rujuk', 'Catatan'],
+        { Posyandu: 'Pos 72A', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Nadia Putri', NIK: '3509225408120002', Alamat: 'Dusun Selatan RT 01/02', Merokok: 'Tidak', Riwayat_Penyakit: 'Tidak ada', Riwayat_Penyakit_Saat_Ini: 'Tidak ada', Gigi_Karies: 'Tidak', Gigi_Tanggal: 'Tidak', BB: 46, TB: 155, LP: 70, Sistole: 112, Diastole: 72, Gula_Darah: 95, Kolesterol: 170, Hb: 12.2, HEEADSSS: 'Aman', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Contoh Sekolah & Remaja' },
+        true
+      );
+
+      const sDew = buildKlasterSheet(
+        [...baseHead, 'Merokok', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'Sistole', 'Diastole', 'Gula_Darah', 'Kolesterol', 'Mata', 'Telinga', 'Jiwa', 'PUMA', 'TBC', 'Rujuk', 'Catatan'],
+        { Posyandu: 'Pos 80', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Siti Aminah', NIK: '3509236003840003', Alamat: 'Dusun Barat RT 03/02', Merokok: 'Tidak', Riwayat_Penyakit: 'Hipertensi', Riwayat_Penyakit_Saat_Ini: 'Tidak ada', Gigi_Karies: 'Ya', Gigi_Tanggal: '1', BB: 60, TB: 156, LP: 82, Sistole: 124, Diastole: 80, Gula_Darah: 105, Kolesterol: 215, Mata: 'Normal', Telinga: 'Normal', Jiwa: 'Normal', PUMA: 'Normal', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Contoh Dewasa' },
+        true
+      );
+
+      const sLan = buildKlasterSheet(
+        [...baseHead, 'Merokok', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'Sistole', 'Diastole', 'Gula_Darah', 'Kolesterol', 'Mata', 'Telinga', 'Jiwa', 'PUMA', 'AKS', 'SKILAS', 'TBC', 'Rujuk', 'Catatan'],
+        { Posyandu: 'Pos 92', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Budi Santoso', NIK: '3509241201610004', Alamat: 'Dusun Tengah RT 02/03', Merokok: 'Ya', Riwayat_Penyakit: 'Hipertensi, DM', Riwayat_Penyakit_Saat_Ini: 'Pusing ringan', Gigi_Karies: 'Ya', Gigi_Tanggal: 'Lebih', BB: 62, TB: 165, LP: 88, Sistole: 142, Diastole: 88, Gula_Darah: 132, Kolesterol: 228, Mata: 'Gangguan', Telinga: 'Normal', Jiwa: 'Normal', PUMA: 'Curiga', AKS: 'Mandiri', SKILAS: 'Gangguan', TBC: 'Negatif', Rujuk: 'Ya', Catatan: 'Contoh Lansia' },
+        true
+      );
 
       XLSX.utils.book_append_sheet(wb, sBbl, 'Bayi_Baru_Lahir');
       XLSX.utils.book_append_sheet(wb, sBal, 'Balita_Apras');
@@ -2690,7 +3031,7 @@ function doPost(e) {
       XLSX.utils.book_append_sheet(wb, sLan, 'Lansia');
 
       XLSX.writeFile(wb, 'Template_Posyandu_ILP_PKG_5_Klaster.xlsx');
-      showToast('Template Excel 5 klaster berhasil diunduh');
+      showToast('Template Excel 5 klaster (rumus otomatis + dropdown) berhasil diunduh');
     }
 
     function downloadDetailXlsx() {
@@ -2716,8 +3057,10 @@ function doPost(e) {
           Klaster: KLASTER_META[r.klaster]?.label || r.klaster,
           Nama: r.nama,
           NIK: r.nik || '-',
+          Tanggal_Lahir: r.tanggalLahir || '-',
           Usia: r.usia,
-          JK: r.jk,
+          JK: r.jk === 'L' ? 'LAKI-LAKI' : (r.jk === 'P' ? 'PEREMPUAN' : r.jk),
+          Alamat: r.alamat || '-',
           Riwayat_Penyakit: r.riwayatPenyakit || '-',
           Kelengkapan_Pct: `${comp.pct}%`,
           Item_Belum_Lengkap: comp.missItems.length ? comp.missItems.join(', ') : 'Lengkap'
@@ -2730,6 +3073,13 @@ function doPost(e) {
           base.Hasil_TD = classifyTD(r).label || '-';
           base.Gula_Darah = r.gdVal ?? '';
           base.Hasil_GD = classifyGD(r).label || '-';
+          base.Kolesterol = r.kolesterol ?? '';
+          base.Hasil_Kolesterol = classifyKolesterol(r).label || '-';
+          base.PPOK = r.pumaStatus || '-';
+          base.Merokok = r.merokok || '-';
+          base.Riwayat_Penyakit_Saat_Ini = r.riwayatPenyakitSaatIni || '-';
+          base.Gigi_Karies = r.gigiKaries || '-';
+          base.Gigi_Tanggal = r.gigiTanggal || '-';
           base.Mata = r.mata || '-';
           base.Telinga = r.telinga || '-';
           base.Kesimpulan_Lansia = classifyLansia(r).label || '-';
@@ -2751,13 +3101,13 @@ function doPost(e) {
     function exportCsv() {
       const recs = getFilteredRecords();
       if (!recs.length) { showToast('Tidak ada data untuk diekspor'); return; }
-      const headers = ['Posyandu', 'Bulan', 'Klaster', 'Nama', 'NIK', 'Usia', 'JK', 'Riwayat_Penyakit', 'BB', 'TB', 'LP', 'TD', 'Hasil_TD', 'Gula_Darah', 'Hasil_GD', 'Mata', 'Telinga', 'Kesimpulan_Lansia', 'Kelengkapan_%', 'Item_Belum_Lengkap', 'Rujuk', 'Catatan'];
+      const headers = ['Posyandu', 'Tanggal_Pemeriksaan', 'Bulan', 'Klaster', 'Nama', 'NIK', 'Tanggal_Lahir', 'Usia', 'JK', 'Alamat', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Merokok', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'TD', 'Hasil_TD', 'Gula_Darah', 'Hasil_GD', 'Kolesterol', 'Hasil_Kolesterol', 'PPOK', 'Mata', 'Telinga', 'Kesimpulan_Lansia', 'Kelengkapan_%', 'Item_Belum_Lengkap', 'Rujuk', 'Catatan'];
       const rows = recs.map(r => {
         const comp = getRecordCompleteness(r);
         return [
-          getPosyanduById(r.posyanduId).name, r.bulan, KLASTER_META[r.klaster]?.label || r.klaster,
-          r.nama, r.nik || '', r.usia, r.jk, r.riwayatPenyakit || '', r.bb ?? '', r.tb ?? '', r.lp ?? '',
-          (r.sistole && r.diastole) ? `${r.sistole}/${r.diastole}` : '', classifyTD(r).label, r.gdVal ?? '', classifyGD(r).label,
+          getPosyanduById(r.posyanduId).name, r.tanggal || '', r.bulan, KLASTER_META[r.klaster]?.label || r.klaster,
+          r.nama, r.nik || '', r.tanggalLahir || '', r.usia, r.jk === 'L' ? 'LAKI-LAKI' : (r.jk === 'P' ? 'PEREMPUAN' : r.jk), r.alamat || '', r.riwayatPenyakit || '', r.riwayatPenyakitSaatIni || '', r.merokok || '', r.gigiKaries || '', r.gigiTanggal || '', r.bb ?? '', r.tb ?? '', r.lp ?? '',
+          (r.sistole && r.diastole) ? `${r.sistole}/${r.diastole}` : '', classifyTD(r).label, r.gdVal ?? '', classifyGD(r).label, r.kolesterol ?? '', classifyKolesterol(r).label, r.pumaStatus || '',
           r.mata || '', r.telinga || '', classifyLansia(r).label,
           comp.pct, comp.missItems.join('; '), r.rujuk ? 'Ya' : 'Tidak', r.catatan || ''
         ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
@@ -2820,6 +3170,7 @@ function doPost(e) {
       if (state.activeTab === 'peserta') renderPesertaTable();
       if (state.activeTab === 'target') renderTargetTable();
       if (state.activeTab === 'evaluasi') renderEvaluasiTable();
+      if (state.activeTab === 'spm') renderSpmTab();
       lucide.createIcons();
     }
 
@@ -2920,6 +3271,7 @@ function doPost(e) {
         sistole: numOrNull(r.sistole),
         diastole: numOrNull(r.diastole),
         gdVal: numOrNull(r.gdVal),
+        kolesterol: numOrNull(r.kolesterol),
         hb: numOrNull(r.hb),
         asi: toBool(r.asi),
         vitA: toBool(r.vitA),
@@ -3246,6 +3598,11 @@ function doPost(e) {
         showToast(`Target ${getPosyanduById(posId).name} tersimpan`);
       });
 
+      document.getElementById('searchSpmPos').addEventListener('input', e => {
+        state.searchSpmPos = e.target.value;
+        renderSpmTab();
+      });
+
       // Evaluasi search & actions
       document.getElementById('searchEvaluasi').addEventListener('input', e => {
         state.searchEvaluasi = e.target.value;
@@ -3306,6 +3663,15 @@ function doPost(e) {
       document.querySelectorAll('.form-track').forEach(el => {
         el.addEventListener('input', updateFormLive);
         el.addEventListener('change', updateFormLive);
+      });
+      document.getElementById('fNik').addEventListener('input', e => {
+        const parsed = parseNikIndonesia(e.target.value);
+        if (parsed) {
+          document.getElementById('fTanggalLahir').value = parsed.tglLahirIso;
+          document.getElementById('fUsia').value = parsed.usia;
+          document.getElementById('fJk').value = parsed.jkShort;
+          updateFormLive();
+        }
       });
       document.getElementById('btnResetForm').addEventListener('click', () => { resetExamForm(); switchTab('dashboard'); });
       document.getElementById('examForm').addEventListener('submit', e => {
