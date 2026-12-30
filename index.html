@@ -1010,41 +1010,17 @@
           <span id="spmPeriodBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 self-start sm:self-auto">Desember 2026</span>
         </div>
 
-        <div id="spmSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5"></div>
-
-        <div class="relative h-64 w-full">
-          <canvas id="chartSpm"></canvas>
-        </div>
+        <div id="spmSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Rincian SPM per Posyandu (Urut Capaian Tertinggi)</h3>
-            <p class="text-xs text-slate-500">Usia 15–59 tahun dari seluruh data pemeriksaan yang terfilter</p>
-          </div>
-          <div class="relative">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="searchSpmPos" placeholder="Cari Pos (mis. 72A)..." class="w-44 pl-8 pr-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none" />
-          </div>
+      <!-- Indikator Skrining Tambahan (tanpa diagram batang & rincian per Posyandu) -->
+      <div class="bg-white border border-pink-100 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Capaian Skrining Lanjutan &amp; Kesimpulan</h3>
+          <p class="text-xs text-slate-500">Rekap skrining TBC, IVA, Sadanis, PPOK/Merokok (&gt;40 thn), Ca Paru, Ca Kolorektal, Obesitas (IMT &gt;27), Stroke/Hiperlipidemia (&gt;40 thn), serta Lansia ADL/AKS dan SKILAS terpisah.</p>
         </div>
-        <div class="overflow-x-auto custom-scrollbar">
-          <table class="w-full text-left border-collapse min-w-[760px]">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                <th class="px-4 py-3">Unit Posyandu</th>
-                <th class="px-3 py-3 text-center">Target (15–59 th)</th>
-                <th class="px-3 py-3 text-center">Terperiksa (15–59 th)</th>
-                <th class="px-3 py-3 text-center">Capaian SPM %</th>
-                <th class="px-3 py-3 text-center">Hipertensi (&gt;140)</th>
-                <th class="px-3 py-3 text-center">Diabetes (≥200)</th>
-                <th class="px-3 py-3 text-center">Hiperlipidemia (&gt;200)</th>
-                <th class="px-3 py-3 text-center">Merokok (Ya)</th>
-              </tr>
-            </thead>
-            <tbody id="spmTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-          </table>
-        </div>
+
+        <div id="spmExtendedIndicatorsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
       </div>
     </section>
 
@@ -1942,7 +1918,7 @@ function doPost(e) {
       importBuffer: []
     };
 
-    let charts = { posyandu: null, trend: null, komponen: null, penyakit: null, spm: null, pkg: null };
+    let charts = { posyandu: null, trend: null, komponen: null, penyakit: null, spm: null, spmExt: null, pkg: null };
     let pendingConfirmAction = null;
 
     function loadState() {
@@ -2665,9 +2641,11 @@ function doPost(e) {
       const spmCapPct = totalTargetSpm > 0 ? Math.min(100, Math.round((spmRecs.length / totalTargetSpm) * 100)) : 0;
       const spmHT = spmRecs.filter(r => classifyTD(r).label === 'Hipertensi').length;
       const spmDM = spmRecs.filter(r => classifyGD(r).label === 'Diabetes').length;
-      const spmKol = spmRecs.filter(r => classifyKolesterol(r).label === 'Hiperlipidemia').length;
-      const spmRok = spmRecs.filter(r => String(r.merokok || '').toLowerCase() === 'ya').length;
+      const spmTbcDone = spmRecs.filter(r => String(r.tbc ?? '').trim() !== '');
+      const spmTbcCuriga = spmTbcDone.filter(r => /curiga|terduga|ya/i.test(String(r.tbc))).length;
+      const spmTbcTidak = spmTbcDone.length - spmTbcCuriga;
 
+      // Kartu 4: Skrining TBC (Usia Produktif 15–59 thn)
       document.getElementById('spmSummaryCards').innerHTML = `
         <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200">
           <p class="text-xs font-semibold text-brand-900">Capaian SPM (15–59 thn)</p>
@@ -2684,68 +2662,143 @@ function doPost(e) {
           <p class="text-2xl font-bold text-orange-700 mt-1">${spmDM}</p>
           <p class="text-[11px] text-orange-700/80 mt-0.5">${spmRecs.length ? Math.round((spmDM / spmRecs.length) * 100) : 0}% dari usia produktif diperiksa</p>
         </div>
-        <div class="p-4 rounded-2xl bg-fuchsia-50/70 border border-fuchsia-200">
-          <p class="text-xs font-semibold text-fuchsia-900">Hiperlipidemia &amp; Merokok</p>
-          <p class="text-2xl font-bold text-fuchsia-700 mt-1">${spmKol} <span class="text-sm font-medium text-amber-700">/ ${spmRok}</span></p>
-          <p class="text-[11px] text-fuchsia-700/80 mt-0.5">Kolesterol &gt;200 / Merokok Ya</p>
+        <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200">
+          <p class="text-xs font-semibold text-teal-900">Skrining TBC (15–59 thn)</p>
+          <p class="text-2xl font-bold text-teal-700 mt-1">${spmTbcDone.length}<span class="text-xs font-medium text-teal-600"> / ${spmRecs.length}</span></p>
+          <p class="text-[11px] text-teal-800/80 mt-0.5">Curiga: ${spmTbcCuriga} · Tidak: ${spmTbcTidak}</p>
         </div>
       `;
 
-      if (charts.spm) charts.spm.destroy();
-      charts.spm = new Chart(document.getElementById('chartSpm'), {
-        type: 'bar',
-        data: {
-          labels: ['Target (Remaja+Dewasa)', 'Terperiksa 15–59 thn', 'Hipertensi (>140)', 'Diabetes (≥200)', 'Hiperlipidemia (>200)', 'Merokok (Ya)'],
-          datasets: [{
-            label: 'Jumlah Sasaran',
-            data: [totalTargetSpm, spmRecs.length, spmHT, spmDM, spmKol, spmRok],
-            backgroundColor: ['#64748b', '#db2777', '#e11d48', '#ea580c', '#c026d3', '#d97706'],
-            borderRadius: 6,
-            barPercentage: 0.65
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 11 } }, grid: { color: '#f1f5f9' } },
-            x: { ticks: { font: { size: 11 } }, grid: { display: false } }
-          },
-          plugins: { legend: { display: false } }
-        }
-      });
+      // === INDIKATOR SKRINING LANJUTAN DI MENU CAPAIAN SPM ===
+      const over40 = allBulanRecs.filter(r => Number(r.usia) > 40);
+      const isFilled = v => String(v ?? '').trim() !== '';
+      const isMerokokYa = r => /^(ya|y|iya|merokok|1|true)$/i.test(String(r.merokok || '').trim());
+      const isMerokokTdk = r => /^(tidak|tdk|t|0|false)$/i.test(String(r.merokok || '').trim());
+      const isKankerYa = r => /^(ya|y|iya|1|true)$/i.test(String(r.riwayatKanker || '').trim());
 
-      const q = (state.searchSpmPos || '').trim().toLowerCase();
-      const posFiltered = q ? POSYANDU_LIST.filter(p => p.name.toLowerCase().includes(q) || p.id.includes(q)) : POSYANDU_LIST;
-      const rows = posFiltered.map(p => {
-        const pRecs = getFilteredRecords(state.filterBulan, p.id, 'ALL').filter(r => {
-          if (r.klaster === 'bbl' || r.klaster === 'balita') return false;
-          const u = Number(r.usia);
-          return !isNaN(u) && u >= 15 && u <= 59;
-        });
-        const tgt = getTargetSasaran(p.id, 'dewasa') + getTargetSasaran(p.id, 'remaja');
-        const pct = tgt > 0 ? Math.min(100, Math.round((pRecs.length / tgt) * 100)) : 0;
-        return {
-          p, tgt, hadir: pRecs.length, pct,
-          ht: pRecs.filter(r => classifyTD(r).label === 'Hipertensi').length,
-          dm: pRecs.filter(r => classifyGD(r).label === 'Diabetes').length,
-          kol: pRecs.filter(r => classifyKolesterol(r).label === 'Hiperlipidemia').length,
-          rok: pRecs.filter(r => String(r.merokok || '').toLowerCase() === 'ya').length
-        };
-      }).sort((a, b) => (b.pct - a.pct) || (b.hadir - a.hadir) || a.p.name.localeCompare(b.p.name));
+      // 1. Skrining TBC
+      const tbcDone = allBulanRecs.filter(r => isFilled(r.tbc));
+      const tbcCuriga = tbcDone.filter(r => /curiga|terduga|ya/i.test(String(r.tbc))).length;
+      const tbcTidak = tbcDone.length - tbcCuriga;
+      const tbcPct = allBulanRecs.length ? Math.round((tbcDone.length / allBulanRecs.length) * 100) : 0;
 
-      document.getElementById('spmTableBody').innerHTML = rows.map(row => `
-        <tr class="hover:bg-slate-50/80 transition-colors">
-          <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(row.p.name)}</td>
-          <td class="px-3 py-3 text-center text-xs text-slate-700">${row.tgt}</td>
-          <td class="px-3 py-3 text-center font-semibold text-brand-700">${row.hadir}</td>
-          <td class="px-3 py-3 text-center"><span class="inline-flex px-2 py-0.5 rounded-md text-xs font-bold ${row.pct >= 85 ? 'bg-emerald-50 text-emerald-700' : row.pct >= 70 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}">${row.pct}%</span></td>
-          <td class="px-3 py-3 text-center font-semibold text-rose-600">${row.ht}</td>
-          <td class="px-3 py-3 text-center font-semibold text-orange-600">${row.dm}</td>
-          <td class="px-3 py-3 text-center font-semibold text-fuchsia-600">${row.kol}</td>
-          <td class="px-3 py-3 text-center font-semibold text-amber-600">${row.rok}</td>
-        </tr>
-      `).join('');
+      // 2. IVA
+      const ivaDone = allBulanRecs.filter(r => isFilled(r.iva));
+      const ivaPos = ivaDone.filter(r => /positif/i.test(String(r.iva))).length;
+      const ivaCuriga = ivaDone.filter(r => /curiga|kanker/i.test(String(r.iva))).length;
+      const ivaNeg = Math.max(0, ivaDone.length - ivaPos - ivaCuriga);
+
+      // 3. Sadanis
+      const sadDone = allBulanRecs.filter(r => isFilled(r.sadanis));
+      const sadBenjolan = sadDone.filter(r => /benjolan/i.test(String(r.sadanis))).length;
+      const sadCuriga = sadDone.filter(r => /curiga|kanker/i.test(String(r.sadanis))).length;
+      const sadNorm = Math.max(0, sadDone.length - sadBenjolan - sadCuriga);
+
+      // 4. Skrining PPOK / Merokok (>40 thn) — DITUKAR POSISI dengan Stroke/Hiperlipidemia
+      const ppokDone = over40.filter(r => isFilled(r.merokok));
+      const ppokYa = ppokDone.filter(isMerokokYa).length;
+      const ppokTdk = ppokDone.filter(isMerokokTdk).length;
+      const ppokPct = over40.length ? Math.round((ppokDone.length / over40.length) * 100) : 0;
+
+      // 5. Skrining Ca Paru (>40 thn)
+      const caParuDone = over40.filter(r => isFilled(r.riwayatKanker) && isFilled(r.merokok));
+      const caParuRisiko = caParuDone.filter(r => isKankerYa(r) || isMerokokYa(r)).length;
+      const caParuAman = caParuDone.length - caParuRisiko;
+      const caParuPct = over40.length ? Math.round((caParuDone.length / over40.length) * 100) : 0;
+
+      // 6. Skrining Ca Kolorektal (>40 thn)
+      const caKoloDone = over40.filter(r => isFilled(r.riwayatKanker));
+      const caKoloYa = caKoloDone.filter(isKankerYa).length;
+      const caKoloTdk = caKoloDone.length - caKoloYa;
+      const caKoloPct = over40.length ? Math.round((caKoloDone.length / over40.length) * 100) : 0;
+
+      // 7. Obesitas (IMT = bb / (tb * tb) * 10000 > 27)
+      const imtDone = allBulanRecs.filter(r => Number(r.bb) > 0 && Number(r.tb) > 0);
+      const obesitasCount = imtDone.filter(r => (Number(r.bb) / (Number(r.tb) * Number(r.tb)) * 10000) > 27).length;
+      const nonObesitasCount = imtDone.length - obesitasCount;
+      const obesPct = imtDone.length ? Math.round((obesitasCount / imtDone.length) * 100) : 0;
+
+      // 8. Skrining Stroke / Hiperlipidemia (>40 thn) — DITUKAR POSISI dengan PPOK/Merokok
+      const strokeDone = over40.filter(r => r.kolesterol !== null && r.kolesterol !== '' && !isNaN(Number(r.kolesterol)));
+      const strokeHiper = strokeDone.filter(r => Number(r.kolesterol) > 200).length;
+      const strokeNorm = strokeDone.length - strokeHiper;
+      const strokePct = over40.length ? Math.round((strokeDone.length / over40.length) * 100) : 0;
+
+      // 9. Capaian Lansia — ADL / AKS (dipisah)
+      const lansiaPool = allBulanRecs.filter(r => r.klaster === 'lansia' || Number(r.usia) >= 60);
+      const adlDone = lansiaPool.filter(r => isFilled(r.aks));
+      const adlMandiri = adlDone.filter(r => /mandiri/i.test(String(r.aks))).length;
+      const adlRingan = adlDone.filter(r => /ringan/i.test(String(r.aks))).length;
+      const adlSedang = adlDone.filter(r => /sedang|sebagian/i.test(String(r.aks))).length;
+      const adlBerat = adlDone.filter(r => /berat|total/i.test(String(r.aks))).length;
+      const adlPct = lansiaPool.length ? Math.round((adlDone.length / lansiaPool.length) * 100) : 0;
+
+      // 10. Capaian Lansia — SKILAS (dipisah)
+      const skilasDone = lansiaPool.filter(r => isFilled(r.skilasStatus));
+      const skilasNormal = skilasDone.filter(r => /normal/i.test(String(r.skilasStatus))).length;
+      const skilasRujuk = skilasDone.length - skilasNormal;
+      const skilasPct = lansiaPool.length ? Math.round((skilasDone.length / lansiaPool.length) * 100) : 0;
+
+      const cardTpl = (title, mainVal, subPct, desc, conclusion, accentBorder, badgeCls, barColor, pctVal) => `
+        <div class="bg-slate-50/50 border ${accentBorder} rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-xs font-bold text-slate-900">${title}</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${badgeCls}">${subPct}</span>
+            </div>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${mainVal}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${desc}</p>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden">
+              <div class="h-full rounded-full" style="width:${Math.min(100, pctVal)}%; background:${barColor}"></div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-200/80 text-[11px] text-slate-700 leading-snug">
+            <span class="font-bold text-slate-800">Kesimpulan:</span> ${conclusion}
+          </div>
+        </div>
+      `;
+
+      const extGrid = document.getElementById('spmExtendedIndicatorsGrid');
+      if (extGrid) {
+        extGrid.innerHTML = [
+          cardTpl('Skrining Stroke / Hiperlipidemia (&gt;40 thn)', `${strokeDone.length}<span class="text-xs font-medium text-slate-400"> / ${over40.length}</span>`, `${strokePct}%`,
+            'Sasaran usia &gt;40 thn yang diperiksa Kolesterol.',
+            `<strong>${strokeHiper}</strong> Hiperlipidemia (&gt;200) · <strong>${strokeNorm}</strong> Normal (≤200).`,
+            'border-purple-200', 'bg-purple-50 text-purple-700 border-purple-200', '#7c3aed', strokePct),
+          cardTpl('Pemeriksaan IVA', `${ivaDone.length}<span class="text-xs font-medium text-slate-400"> diperiksa</span>`, `Wanita`,
+            'Capaian deteksi dini kanker leher rahim (metode IVA).',
+            `<strong>${ivaNeg}</strong> Negatif · <strong>${ivaPos}</strong> Positif · <strong>${ivaCuriga}</strong> Curiga Kanker.`,
+            'border-pink-200', 'bg-pink-50 text-pink-700 border-pink-200', '#db2777', ivaDone.length ? 100 : 0),
+          cardTpl('Pemeriksaan Sadanis', `${sadDone.length}<span class="text-xs font-medium text-slate-400"> diperiksa</span>`, `Wanita`,
+            'Capaian pemeriksaan payudara klinis (Sadanis).',
+            `<strong>${sadNorm}</strong> Normal · <strong>${sadBenjolan}</strong> Benjolan · <strong>${sadCuriga}</strong> Curiga Kanker.`,
+            'border-fuchsia-200', 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200', '#c026d3', sadDone.length ? 100 : 0),
+          cardTpl('Skrining PPOK / Merokok (&gt;40 thn)', `${ppokDone.length}<span class="text-xs font-medium text-slate-400"> / ${over40.length}</span>`, `${ppokPct}%`,
+            'Sasaran usia &gt;40 thn dengan pertanyaan Merokok terisi.',
+            `<strong>${ppokYa}</strong> Merokok (Risiko) · <strong>${ppokTdk}</strong> Tidak Merokok.`,
+            'border-amber-200', 'bg-amber-50 text-amber-700 border-amber-200', '#d97706', ppokPct),
+          cardTpl('Skrining Ca Paru (&gt;40 thn)', `${caParuDone.length}<span class="text-xs font-medium text-slate-400"> / ${over40.length}</span>`, `${caParuPct}%`,
+            'Usia &gt;40 thn diperiksa Riwayat Kanker &amp; Merokok.',
+            `<strong>${caParuRisiko}</strong> Berisiko (Merokok/Riw. Kanker) · <strong>${caParuAman}</strong> Tidak berisiko.`,
+            'border-sky-200', 'bg-sky-50 text-sky-700 border-sky-200', '#0284c7', caParuPct),
+          cardTpl('Skrining Ca Kolorektal (&gt;40 thn)', `${caKoloDone.length}<span class="text-xs font-medium text-slate-400"> / ${over40.length}</span>`, `${caKoloPct}%`,
+            'Usia &gt;40 thn diperiksa Riwayat Kanker.',
+            `<strong>${caKoloYa}</strong> Riwayat Kanker YA · <strong>${caKoloTdk}</strong> TIDAK.`,
+            'border-indigo-200', 'bg-indigo-50 text-indigo-700 border-indigo-200', '#4f46e5', caKoloPct),
+          cardTpl('Obesitas (IMT &gt;27)', `${obesitasCount}<span class="text-xs font-medium text-slate-400"> / ${imtDone.length}</span>`, `${obesPct}%`,
+            'Dihitung dari BB/(TB×TB)×10.000 pada sasaran berdata BB &amp; TB.',
+            `<strong>${obesitasCount}</strong> Obesitas (&gt;27) · <strong>${nonObesitasCount}</strong> Tidak Obesitas (≤27).`,
+            'border-orange-200', 'bg-orange-50 text-orange-700 border-orange-200', '#ea580c', obesPct),
+          cardTpl('Capaian Lansia — ADL / AKS', `${adlDone.length}<span class="text-xs font-medium text-slate-400"> / ${lansiaPool.length}</span>`, `${adlPct}%`,
+            'Sasaran Lansia (≥60 thn) dengan pemeriksaan kemandirian ADL/AKS.',
+            `<strong>${adlMandiri}</strong> Mandiri · <strong>${adlRingan}</strong> Ringan · <strong>${adlSedang}</strong> Sedang/Sebagian · <strong>${adlBerat}</strong> Berat/Total.`,
+            'border-teal-200', 'bg-teal-50 text-teal-700 border-teal-200', '#0d9488', adlPct),
+          cardTpl('Capaian Lansia — SKILAS', `${skilasDone.length}<span class="text-xs font-medium text-slate-400"> / ${lansiaPool.length}</span>`, `${skilasPct}%`,
+            'Sasaran Lansia (≥60 thn) dengan skrining sederhana SKILAS.',
+            `<strong>${skilasNormal}</strong> Normal · <strong>${skilasRujuk}</strong> Rujuk / Gangguan.`,
+            'border-emerald-200', 'bg-emerald-50 text-emerald-700 border-emerald-200', '#059669', skilasPct)
+        ].join('');
+      }
     }
 
     function getPkgStatusNorm(r) {
@@ -4643,11 +4696,6 @@ function doPost(e) {
         renderTargetTable();
         renderEvaluasiTable();
         showToast(`Target ${getPosyanduById(posId).name} tersimpan`);
-      });
-
-      document.getElementById('searchSpmPos').addEventListener('input', e => {
-        state.searchSpmPos = e.target.value;
-        renderSpmTab();
       });
 
       // PKG tab events
