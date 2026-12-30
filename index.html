@@ -102,10 +102,6 @@
             <i data-lucide="target" class="w-4 h-4 shrink-0"></i>
             <span class="nav-label">Target Sasaran</span>
           </button>
-          <button type="button" data-tab="evaluasi" title="Evaluasi Posyandu" class="nav-tab tab-inactive w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors">
-            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-            <span class="nav-label">Evaluasi Posyandu</span>
-          </button>
           <button type="button" data-tab="spm" title="Capaian SPM (15–59 thn)" class="nav-tab tab-inactive w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors">
             <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
             <span class="nav-label">Capaian SPM</span>
@@ -159,7 +155,7 @@
 
     <!-- Global Filter Bar -->
     <section id="globalFilterBar" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+      <div id="globalFilterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
         <div>
           <label for="filterPosyandu" class="block text-xs font-medium text-slate-600 mb-1">Unit Posyandu</label>
           <select id="filterPosyandu" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
@@ -186,7 +182,7 @@
             <option value="lansia">Lansia (&gt;59 thn)</option>
           </select>
         </div>
-        <div class="flex items-center gap-2">
+        <div id="globalFilterActions" class="flex items-center gap-2">
           <button type="button" id="btnQuickUpload" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors shadow-sm">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             <span>Upload Excel</span>
@@ -908,54 +904,71 @@
     <section id="tab-target" class="hidden space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="targetSummaryStrip"></div>
 
-      <!-- Setting Manual Target PKG per Klaster -> Bagi Otomatis ke 43 Pos -->
-      <div class="bg-white border border-brand-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <!-- Matriks Evaluasi Bulanan per Posyandu (dipindahkan ke dalam Target Sasaran) -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h3 class="text-sm font-bold text-slate-900">Setting Manual Target PKG per Klaster (Bagi Otomatis ke 43 Pos)</h3>
-            <p class="text-xs text-slate-500">Masukkan total target per klaster lalu tekan <strong>Bagi Otomatis</strong>. Target tiap Pos (51–92 &amp; 72A) terisi rata otomatis, dan tetap bisa diedit manual satu per satu di tabel bawah.</p>
+            <h2 class="text-base font-bold text-slate-900">Matriks Evaluasi Bulanan per Posyandu (Pos 51–92 &amp; 72A)</h2>
+            <p class="text-xs text-slate-500">Predikat: <span class="text-emerald-700 font-semibold">Sangat Baik (≥85%)</span> · <span class="text-amber-700 font-semibold">Baik (70–84%)</span> · <span class="text-rose-700 font-semibold">Perlu Pembinaan (&lt;70%)</span></p>
           </div>
-          <span id="pkgKlasterTargetTotal" class="text-xs font-bold px-3 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200 self-start sm:self-auto">Total: 0 sasaran</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="searchEvaluasi" placeholder="Cari Pos (mis. 72A)..." class="w-40 pl-8 pr-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <select id="sortEvaluasiPos" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+              <option value="ABJAD">Urut: Sesuai Abjad</option>
+              <option value="TERTINGGI">Urut: Capaian Tertinggi</option>
+              <option value="TERENDAH">Urut: Capaian Terendah</option>
+            </select>
+            <button type="button" id="btnClearAllData" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Kosongkan Data</span>
+            </button>
+            <button type="button" id="btnResetDemoData" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-600">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Isi Simulasi</span>
+            </button>
+          </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 items-end">
-          <div>
-            <label for="pkgTgtBbl" class="block text-[11px] font-semibold text-pink-800 mb-1">BBL (0–28 hr)</label>
-            <input type="number" min="0" id="pkgTgtBbl" value="43" class="pkg-ktgt-inp w-full rounded-xl border border-pink-200 bg-pink-50/40 px-3 py-2 text-sm font-bold text-center focus:ring-2 focus:ring-brand-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="pkgTgtBalita" class="block text-[11px] font-semibold text-amber-800 mb-1">Balita (1–6 th)</label>
-            <input type="number" min="0" id="pkgTgtBalita" value="86" class="pkg-ktgt-inp w-full rounded-xl border border-amber-200 bg-amber-50/40 px-3 py-2 text-sm font-bold text-center focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="pkgTgtRemaja" class="block text-[11px] font-semibold text-indigo-800 mb-1">Remaja (7–17 th)</label>
-            <input type="number" min="0" id="pkgTgtRemaja" value="86" class="pkg-ktgt-inp w-full rounded-xl border border-indigo-200 bg-indigo-50/40 px-3 py-2 text-sm font-bold text-center focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="pkgTgtDewasa" class="block text-[11px] font-semibold text-sky-800 mb-1">Dewasa (18–59 th)</label>
-            <input type="number" min="0" id="pkgTgtDewasa" value="129" class="pkg-ktgt-inp w-full rounded-xl border border-sky-200 bg-sky-50/40 px-3 py-2 text-sm font-bold text-center focus:ring-2 focus:ring-sky-500 focus:outline-none" />
-          </div>
-          <div>
-            <label for="pkgTgtLansia" class="block text-[11px] font-semibold text-teal-800 mb-1">Lansia (&gt;59 th)</label>
-            <input type="number" min="0" id="pkgTgtLansia" value="86" class="pkg-ktgt-inp w-full rounded-xl border border-teal-200 bg-teal-50/40 px-3 py-2 text-sm font-bold text-center focus:ring-2 focus:ring-teal-500 focus:outline-none" />
-          </div>
-          <button type="button" id="btnDistributePkgTarget" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors h-[38px]">
-            <i data-lucide="split" class="w-4 h-4"></i>
-            <span>Bagi Otomatis</span>
-          </button>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse min-w-[860px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <th class="px-4 py-3">Unit Posyandu</th>
+                <th class="px-3 py-3 text-center">Target</th>
+                <th class="px-3 py-3 text-center">Hadir</th>
+                <th class="px-3 py-3 text-center">Sisa Target</th>
+                <th class="px-3 py-3 text-center">Capaian %</th>
+                <th class="px-3 py-3 text-center">Kelengkapan %</th>
+                <th class="px-3 py-3 text-center">Rujukan</th>
+                <th class="px-3 py-3 text-center">Predikat</th>
+                <th class="px-4 py-3">Catatan RTL</th>
+                <th class="px-4 py-3 text-right">Target &amp; Evaluasi</th>
+              </tr>
+            </thead>
+            <tbody id="evaluasiTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
         </div>
       </div>
 
       <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Input Target Sasaran per Posyandu (Pos 51–92 & 72A)</h2>
-            <p class="text-xs text-slate-500">Ubah angka target langsung pada tabel. Total target, sisa target, dan capaian otomatis diperbarui dan tersimpan.</p>
+            <h2 class="text-base font-bold text-slate-900">Pengaturan Target Sasaran per Tahun (Pos 51–92 &amp; 72A)</h2>
+            <p class="text-xs text-slate-500">Angka input di bawah adalah <strong>Target per Tahun</strong>. Pilih bulan pada <strong>Bulan Evaluasi</strong> di atas untuk melihat <strong>Target per Bulan</strong> (Target/Thn ÷ 12) secara otomatis.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative">
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
               <input type="text" id="searchTargetPos" placeholder="Cari Pos (mis. 72A)..." class="w-44 pl-8 pr-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
+            <select id="sortTargetPos" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+              <option value="ABJAD">Urut: Sesuai Abjad</option>
+              <option value="TERTINGGI">Urut: Capaian Tertinggi</option>
+              <option value="TERENDAH">Urut: Capaian Terendah</option>
+            </select>
             <button type="button" id="btnBulkTarget" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">
               <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
               <span>Atur Massal</span>
@@ -973,59 +986,14 @@
                 <th class="px-2 py-3 text-center">Remaja</th>
                 <th class="px-2 py-3 text-center">Dewasa</th>
                 <th class="px-2 py-3 text-center">Lansia</th>
-                <th class="px-3 py-3 text-center">Total Target</th>
+                <th class="px-3 py-3 text-center">Target / Thn</th>
+                <th id="thTargetAktif" class="px-3 py-3 text-center">Target / Bln</th>
                 <th class="px-3 py-3 text-center">Tercapai</th>
                 <th class="px-3 py-3 text-center">Sisa Target</th>
                 <th class="px-4 py-3 text-center">Capaian %</th>
               </tr>
             </thead>
             <tbody id="targetTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 4: EVALUASI POSYANDU ================= -->
-    <section id="tab-evaluasi" class="hidden space-y-4">
-      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Matriks Evaluasi Bulanan per Posyandu (Pos 51–92 & 72A)</h2>
-            <p class="text-xs text-slate-500">Predikat: <span class="text-emerald-700 font-semibold">Sangat Baik (≥85%)</span> · <span class="text-amber-700 font-semibold">Baik (70–84%)</span> · <span class="text-rose-700 font-semibold">Perlu Pembinaan (&lt;70%)</span></p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="relative">
-              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="searchEvaluasi" placeholder="Cari Pos (mis. 72A)..." class="w-44 pl-8 pr-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none" />
-            </div>
-            <button type="button" id="btnClearAllData" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Kosongkan Data</span>
-            </button>
-            <button type="button" id="btnResetDemoData" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-600">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>Isi Simulasi</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto custom-scrollbar">
-          <table class="w-full text-left border-collapse min-w-[820px]">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                <th class="px-4 py-3">Unit Posyandu</th>
-                <th class="px-3 py-3 text-center">Target</th>
-                <th class="px-3 py-3 text-center">Hadir</th>
-                <th class="px-3 py-3 text-center">Sisa Target</th>
-                <th class="px-3 py-3 text-center">Capaian %</th>
-                <th class="px-3 py-3 text-center">Kelengkapan %</th>
-                <th class="px-3 py-3 text-center">Rujukan</th>
-                <th class="px-3 py-3 text-center">Predikat</th>
-                <th class="px-4 py-3">Catatan RTL</th>
-                <th class="px-4 py-3 text-right">Target & Evaluasi</th>
-              </tr>
-            </thead>
-            <tbody id="evaluasiTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -1958,6 +1926,8 @@ function doPost(e) {
       searchPeserta: '',
       searchEvaluasi: '',
       searchTargetPos: '',
+      sortTargetPos: 'ABJAD',
+      sortEvaluasiPos: 'TERTINGGI',
       searchSpmPos: '',
       searchPkg: '',
       filterPkgStatus: 'ALL',
@@ -2172,10 +2142,18 @@ function doPost(e) {
         b.classList.toggle('tab-active', b.dataset.tab === tab);
         b.classList.toggle('tab-inactive', b.dataset.tab !== tab);
       });
-      ['dashboard', 'input', 'peserta', 'target', 'evaluasi', 'spm', 'pkg'].forEach(id => {
+      ['dashboard', 'input', 'peserta', 'target', 'spm', 'pkg'].forEach(id => {
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab);
       });
       document.getElementById('globalFilterBar').classList.toggle('hidden', tab === 'input' || tab === 'pkg');
+      const gfActions = document.getElementById('globalFilterActions');
+      const gfGrid = document.getElementById('globalFilterGrid');
+      if (gfActions && gfGrid) {
+        const hideActions = tab === 'target';
+        gfActions.classList.toggle('hidden', hideActions);
+        gfGrid.classList.toggle('lg:grid-cols-3', hideActions);
+        gfGrid.classList.toggle('lg:grid-cols-4', !hideActions);
+      }
       closeMobileSidebar();
       window.scrollTo({ top: 0, behavior: 'instant' });
       renderAll();
@@ -2573,38 +2551,34 @@ function doPost(e) {
 
     function renderTargetTable() {
       const strip = document.getElementById('targetSummaryStrip');
-      const totalTargetAll = getTargetSasaran('ALL', state.filterKlaster);
-      const totalHadirAll = getFilteredRecords(state.filterBulan, 'ALL', state.filterKlaster).length;
-      const totalSisaAll = Math.max(0, totalTargetAll - totalHadirAll);
-      const pctAll = totalTargetAll > 0 ? Math.min(100, Math.round((totalHadirAll / totalTargetAll) * 100)) : 0;
+      const isBulanan = state.filterBulan !== 'ALL';
+      const totalTargetTahunan = getTargetSasaran(state.filterPosyandu, state.filterKlaster);
+      const totalTargetAktif = isBulanan ? Math.round(totalTargetTahunan / 12) : totalTargetTahunan;
+      const totalHadirAll = getFilteredRecords(state.filterBulan, state.filterPosyandu, state.filterKlaster).length;
+      const totalSisaAll = Math.max(0, totalTargetAktif - totalHadirAll);
+      const pctAll = totalTargetAktif > 0 ? Math.min(100, Math.round((totalHadirAll / totalTargetAktif) * 100)) : 0;
+      const bulanLabel = isBulanan
+        ? (MONTHS.find(m => m.key === state.filterBulan)?.label || state.filterBulan)
+        : 'Semua Bulan (Tahunan)';
 
-      // Sinkronkan angka input total target PKG per klaster dengan jumlah real seluruh 43 Pos
-      const sumByK = (k) => POSYANDU_LIST.filter(p => p.id !== 'dalam_gedung').reduce((acc, p) => acc + (Number(getPosTargets(p.id)[k]) || 0), 0);
-      if (document.getElementById('pkgTgtBbl') && document.activeElement?.classList?.contains('pkg-ktgt-inp') !== true) {
-        const b = sumByK('bbl'), ba = sumByK('balita'), re = sumByK('remaja'), de = sumByK('dewasa'), la = sumByK('lansia');
-        document.getElementById('pkgTgtBbl').value = b;
-        document.getElementById('pkgTgtBalita').value = ba;
-        document.getElementById('pkgTgtRemaja').value = re;
-        document.getElementById('pkgTgtDewasa').value = de;
-        document.getElementById('pkgTgtLansia').value = la;
-        document.getElementById('pkgKlasterTargetTotal').textContent = `Total: ${b + ba + re + de + la} sasaran`;
-      }
+      const thAktif = document.getElementById('thTargetAktif');
+      if (thAktif) thAktif.textContent = isBulanan ? 'Target / Bln' : 'Target Aktif (Thn)';
 
       strip.innerHTML = `
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Total Target Sasaran</p>
-          <p class="text-2xl font-bold text-slate-900 mt-1">${totalTargetAll}</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">43 Posyandu (Pos 51–92 & 72A)</p>
+          <p class="text-xs font-medium text-slate-500">${isBulanan ? 'Target per Bulan' : 'Total Target per Tahun'}</p>
+          <p class="text-2xl font-bold text-slate-900 mt-1">${totalTargetAktif.toLocaleString('id-ID')}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">${isBulanan ? `Target/Thn: ${totalTargetTahunan.toLocaleString('id-ID')} ÷ 12` : '43 Posyandu (Pos 51–92 & 72A)'}</p>
         </div>
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <p class="text-xs font-medium text-slate-500">Total Tercapai (Hadir)</p>
-          <p class="text-2xl font-bold text-emerald-700 mt-1">${totalHadirAll}</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">${state.filterBulan === 'ALL' ? 'Semua Bulan (Okt–Des)' : (MONTHS.find(m => m.key === state.filterBulan)?.label || state.filterBulan)}</p>
+          <p class="text-2xl font-bold text-emerald-700 mt-1">${totalHadirAll.toLocaleString('id-ID')}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">${bulanLabel}</p>
         </div>
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <p class="text-xs font-medium text-slate-500">Total Sisa Target</p>
-          <p class="text-2xl font-bold ${totalSisaAll > 0 ? 'text-amber-600' : 'text-emerald-700'} mt-1">${totalSisaAll}</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Belum tercapai pada filter aktif</p>
+          <p class="text-2xl font-bold ${totalSisaAll > 0 ? 'text-amber-600' : 'text-emerald-700'} mt-1">${totalSisaAll.toLocaleString('id-ID')}</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">${isBulanan ? 'Sisa target bulan terpilih' : 'Sisa target tahunan'}</p>
         </div>
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <p class="text-xs font-medium text-slate-500">Persentase Capaian</p>
@@ -2617,20 +2591,38 @@ function doPost(e) {
 
       const tbody = document.getElementById('targetTableBody');
       const q = (state.searchTargetPos || '').trim().toLowerCase();
-      const filteredList = q ? POSYANDU_LIST.filter(p => p.name.toLowerCase().includes(q) || p.id.includes(q)) : POSYANDU_LIST;
+      let filteredList = state.filterPosyandu === 'ALL'
+        ? POSYANDU_LIST
+        : POSYANDU_LIST.filter(p => p.id === state.filterPosyandu);
+      if (q) filteredList = filteredList.filter(p => p.name.toLowerCase().includes(q) || p.id.includes(q));
 
       if (!filteredList.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-8 text-center text-sm text-slate-500">Posyandu tidak ditemukan.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" class="px-4 py-8 text-center text-sm text-slate-500">Posyandu tidak ditemukan.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filteredList.map(p => {
+      const rowData = filteredList.map(p => {
         const tgt = getPosTargets(p.id);
-        const total = Object.values(tgt).reduce((a, b) => a + (Number(b) || 0), 0);
-        const hadir = getFilteredRecords(state.filterBulan, p.id, 'ALL').length;
-        const sisa = Math.max(0, total - hadir);
-        const pct = total > 0 ? Math.min(100, Math.round((hadir / total) * 100)) : 0;
+        const totalThn = state.filterKlaster === 'ALL'
+          ? Object.values(tgt).reduce((a, b) => a + (Number(b) || 0), 0)
+          : (Number(tgt[state.filterKlaster]) || 0);
+        const targetAktif = isBulanan ? Math.round(totalThn / 12) : totalThn;
+        const hadir = getFilteredRecords(state.filterBulan, p.id, state.filterKlaster).length;
+        const sisa = Math.max(0, targetAktif - hadir);
+        const pct = targetAktif > 0 ? Math.min(100, Math.round((hadir / targetAktif) * 100)) : 0;
+        return { p, tgt, totalThn, targetAktif, hadir, sisa, pct };
+      });
 
+      const sortMode = state.sortTargetPos || 'ABJAD';
+      if (sortMode === 'TERTINGGI') {
+        rowData.sort((a, b) => (b.pct - a.pct) || (b.hadir - a.hadir) || a.p.name.localeCompare(b.p.name));
+      } else if (sortMode === 'TERENDAH') {
+        rowData.sort((a, b) => (a.pct - b.pct) || (b.sisa - a.sisa) || a.p.name.localeCompare(b.p.name));
+      } else {
+        rowData.sort((a, b) => a.p.name.localeCompare(b.p.name, undefined, { numeric: true }));
+      }
+
+      tbody.innerHTML = rowData.map(({ p, tgt, totalThn, targetAktif, hadir, sisa, pct }) => {
         const inp = (key, val) => `<input type="number" min="0" data-pos="${p.id}" data-key="${key}" value="${Number(val) || 0}" class="inline-target-inp w-14 text-center rounded-lg border border-slate-300 px-1 py-1 text-xs font-semibold focus:ring-2 focus:ring-brand-500 focus:outline-none" />`;
 
         return `
@@ -2644,9 +2636,10 @@ function doPost(e) {
             <td class="px-2 py-2.5 text-center">${inp('remaja', tgt.remaja)}</td>
             <td class="px-2 py-2.5 text-center">${inp('dewasa', tgt.dewasa)}</td>
             <td class="px-2 py-2.5 text-center">${inp('lansia', tgt.lansia)}</td>
-            <td class="px-3 py-2.5 text-center font-bold text-slate-900" data-total-for="${p.id}">${total}</td>
-            <td class="px-3 py-2.5 text-center font-semibold text-emerald-700">${hadir}</td>
-            <td class="px-3 py-2.5 text-center font-bold ${sisa > 0 ? 'text-amber-600' : 'text-emerald-700'}" data-sisa-for="${p.id}">${sisa}</td>
+            <td class="px-3 py-2.5 text-center font-bold text-slate-900" data-total-for="${p.id}">${totalThn.toLocaleString('id-ID')}</td>
+            <td class="px-3 py-2.5 text-center font-bold text-brand-700">${targetAktif.toLocaleString('id-ID')}</td>
+            <td class="px-3 py-2.5 text-center font-semibold text-emerald-700">${hadir.toLocaleString('id-ID')}</td>
+            <td class="px-3 py-2.5 text-center font-bold ${sisa > 0 ? 'text-amber-600' : 'text-emerald-700'}" data-sisa-for="${p.id}">${sisa.toLocaleString('id-ID')}</td>
             <td class="px-4 py-2.5 text-center">
               <span class="inline-flex px-2 py-0.5 rounded-md text-xs font-bold ${pct >= 85 ? 'bg-emerald-50 text-emerald-700' : pct >= 70 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}" data-pct-for="${p.id}">${pct}%</span>
             </td>
@@ -3435,7 +3428,12 @@ function doPost(e) {
         const kelPct = recs.length ? Math.round(recs.reduce((a, r) => a + getRecordCompleteness(r).pct, 0) / recs.length) : 0;
         const rujuk = recs.filter(r => r.rujuk).length;
         return { p, recs, target, capPct, kelPct, rujuk };
-      }).sort((a, b) => (b.capPct - a.capPct) || (b.kelPct - a.kelPct) || a.p.name.localeCompare(b.p.name));
+      }).sort((a, b) => {
+        const sm = state.sortEvaluasiPos || 'TERTINGGI';
+        if (sm === 'TERENDAH') return (a.capPct - b.capPct) || (a.kelPct - b.kelPct) || a.p.name.localeCompare(b.p.name, undefined, { numeric: true });
+        if (sm === 'ABJAD') return a.p.name.localeCompare(b.p.name, undefined, { numeric: true });
+        return (b.capPct - a.capPct) || (b.kelPct - a.kelPct) || a.p.name.localeCompare(b.p.name, undefined, { numeric: true });
+      });
 
       tbody.innerHTML = ranked.map(({ p, recs, target, capPct, kelPct, rujuk }) => {
         const pred = getPredicate(Math.round((capPct + kelPct) / 2));
@@ -4165,8 +4163,7 @@ function doPost(e) {
       try {
         if (state.activeTab === 'dashboard') renderDashboard();
         if (state.activeTab === 'peserta') renderPesertaTable();
-        if (state.activeTab === 'target') renderTargetTable();
-        if (state.activeTab === 'evaluasi') renderEvaluasiTable();
+        if (state.activeTab === 'target') { renderTargetTable(); renderEvaluasiTable(); }
         if (state.activeTab === 'spm') renderSpmTab();
         if (state.activeTab === 'pkg') renderPkgTab();
       } catch (err) {
@@ -4463,7 +4460,7 @@ function doPost(e) {
       });
 
       document.getElementById('btnQuickUpload').addEventListener('click', () => { switchTab('input'); switchInputMode('upload'); });
-      document.getElementById('btnGoEvaluasi').addEventListener('click', () => switchTab('evaluasi'));
+      document.getElementById('btnGoEvaluasi').addEventListener('click', () => switchTab('target'));
       document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
 
       // Upload Excel & Drag/Drop
@@ -4585,36 +4582,10 @@ function doPost(e) {
         }
       });
 
-      // Setting Manual Target PKG per Klaster -> Bagi Otomatis ke 43 Pos (51-92 & 72A)
-      const updatePkgTgtSumBadge = () => {
-        const tot = ['pkgTgtBbl', 'pkgTgtBalita', 'pkgTgtRemaja', 'pkgTgtDewasa', 'pkgTgtLansia']
-          .reduce((a, id) => a + Math.max(0, Number(document.getElementById(id)?.value) || 0), 0);
-        const el = document.getElementById('pkgKlasterTargetTotal');
-        if (el) el.textContent = `Total: ${tot} sasaran`;
-      };
-      document.querySelectorAll('.pkg-ktgt-inp').forEach(inp => inp.addEventListener('input', updatePkgTgtSumBadge));
-      document.getElementById('btnDistributePkgTarget').addEventListener('click', () => {
-        const totals = {
-          bbl: Math.max(0, Number(document.getElementById('pkgTgtBbl').value) || 0),
-          balita: Math.max(0, Number(document.getElementById('pkgTgtBalita').value) || 0),
-          remaja: Math.max(0, Number(document.getElementById('pkgTgtRemaja').value) || 0),
-          dewasa: Math.max(0, Number(document.getElementById('pkgTgtDewasa').value) || 0),
-          lansia: Math.max(0, Number(document.getElementById('pkgTgtLansia').value) || 0)
-        };
-        const activePos = POSYANDU_LIST.filter(p => p.id !== 'dalam_gedung');
-        const n = activePos.length; // 43 Pos
-        Object.keys(totals).forEach(k => {
-          const base = Math.floor(totals[k] / n);
-          const rem = totals[k] % n;
-          activePos.forEach((p, idx) => {
-            if (!state.targets[p.id]) state.targets[p.id] = { ...p.targets };
-            state.targets[p.id][k] = base + (idx < rem ? 1 : 0);
-          });
-        });
-        saveState(true);
-        scheduleAutoPush({ mode: 'merge', targets: state.targets });
+      document.getElementById('sortEvaluasiPos').value = state.sortEvaluasiPos;
+      document.getElementById('sortTargetPos').addEventListener('change', e => {
+        state.sortTargetPos = e.target.value;
         renderTargetTable();
-        showToast('Target PKG per klaster berhasil dibagi rata ke 43 Pos');
       });
 
       // Target Sasaran tab events
@@ -4638,6 +4609,7 @@ function doPost(e) {
         saveState(true);
         scheduleAutoPush({ mode: 'merge', targets: { [posId]: state.targets[posId] } });
         renderTargetTable();
+        renderEvaluasiTable();
         showToast(`Target ${getPosyanduById(posId).name} tersimpan`);
       });
 
@@ -4717,6 +4689,10 @@ function doPost(e) {
       // Evaluasi search & actions
       document.getElementById('searchEvaluasi').addEventListener('input', e => {
         state.searchEvaluasi = e.target.value;
+        renderEvaluasiTable();
+      });
+      document.getElementById('sortEvaluasiPos').addEventListener('change', e => {
+        state.sortEvaluasiPos = e.target.value;
         renderEvaluasiTable();
       });
       document.getElementById('evaluasiTableBody').addEventListener('click', e => {
