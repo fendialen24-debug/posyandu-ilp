@@ -1512,7 +1512,7 @@ function doPost(e) {
       const filterKlaster = String(payload.klaster || 'ALL');
       const headers = [
         'id','posyanduId','bulan','tanggal','klaster','nama','nik','tanggalLahir','usia','jk','alamat','gigiKaries','gigiTanggal',
-        'riwayatPenyakit','riwayatPenyakitSaatIni','kolesterol','merokok','bb','tb','lp','lk','lila','kms','bbu','tbu',
+        'riwayatPenyakit','riwayatPenyakitSaatIni','riwayatKanker','kolesterol','merokok','iva','sadanis','bb','tb','lp','lk','lila','kms','bbu','tbu',
         'perkembangan','imunisasi','asi','vitA','cacing','sistole','diastole',
         'gdVal','hb','heeadsss','mata','telinga','jiwa','pumaStatus','aks',
         'skilasStatus','tbc','edukasi','rujuk','catatan','pkgStatus','pkgPetugas','pkgClaimedBy','pkgClaimedAt','pkgUpdatedAt'
@@ -1560,7 +1560,7 @@ function doPost(e) {
     if (Array.isArray(payload.records)) {
       const headers = [
         'id','posyanduId','bulan','tanggal','klaster','nama','nik','tanggalLahir','usia','jk','alamat','gigiKaries','gigiTanggal',
-        'riwayatPenyakit','riwayatPenyakitSaatIni','kolesterol','merokok','bb','tb','lp','lk','lila','kms','bbu','tbu',
+        'riwayatPenyakit','riwayatPenyakitSaatIni','riwayatKanker','kolesterol','merokok','iva','sadanis','bb','tb','lp','lk','lila','kms','bbu','tbu',
         'perkembangan','imunisasi','asi','vitA','cacing','sistole','diastole',
         'gdVal','hb','heeadsss','mata','telinga','jiwa','pumaStatus','aks',
         'skilasStatus','tbc','edukasi','rujuk','catatan','pkgStatus','pkgPetugas','pkgClaimedBy','pkgClaimedAt','pkgUpdatedAt'
@@ -2517,6 +2517,9 @@ function doPost(e) {
         if (r.gigiKaries) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium ${r.gigiKaries === 'Ya' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">Karies: ${escapeHtml(r.gigiKaries)}</span>`);
         if (r.gigiTanggal) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium bg-slate-50 text-slate-700 border-slate-200">Gigi Tanggal: ${escapeHtml(r.gigiTanggal)}</span>`);
         if (r.riwayatPenyakitSaatIni) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium bg-orange-50 text-orange-800 border-orange-200">Saat ini: ${escapeHtml(r.riwayatPenyakitSaatIni)}</span>`);
+        if (r.riwayatKanker) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium ${String(r.riwayatKanker).toUpperCase() === 'YA' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">Kanker: ${escapeHtml(r.riwayatKanker)}</span>`);
+        if (r.iva) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium bg-pink-50 text-pink-800 border-pink-200">IVA: ${escapeHtml(r.iva)}</span>`);
+        if (r.sadanis) resultChips.push(`<span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-medium bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200">Sadanis: ${escapeHtml(r.sadanis)}</span>`);
 
         const missText = comp.missItems.length === 0
           ? `<div class="text-[10px] text-emerald-700 font-medium mt-1">Semua ${comp.total} item wajib lengkap</div>`
@@ -3744,11 +3747,14 @@ function doPost(e) {
         skilasStatus: pickField(rowObj, ['skilas']),
         tbc: pickField(rowObj, ['tbc', 'skriningtbc']),
         edukasi: true,
-        rujuk: yesCheck(pickField(rowObj, ['rujuk', 'rujukan'])),
+        rujuk: /^(y|ya|rujuk|1|true|sudah|lengkap)$/i.test(pickField(rowObj, ['rujuk', 'rujukan'])),
         riwayatPenyakit: pickField(rowObj, ['riwayatpenyakit', 'riwayatpenyakitdahulu', 'riwayat']),
         riwayatPenyakitSaatIni: pickField(rowObj, ['riwayatpenyakitsaatini', 'penyakitsaatini']),
+        riwayatKanker: pickField(rowObj, ['riwayatkanker', 'kanker']),
+        iva: pickField(rowObj, ['pemeriksaaniva', 'iva']),
+        sadanis: pickField(rowObj, ['pemeriksaansadanis', 'sadanis']),
         kolesterol: (() => { const v = pickField(rowObj, ['kolesterol', 'chol', 'deteksidinistroke']); return v !== '' && !isNaN(Number(v)) ? Number(v) : null; })(),
-        merokok: (klaster === 'bbl' || klaster === 'balita') ? '' : (() => { const v = pickField(rowObj, ['merokok', 'rokok']); if (/^(ya|y|iya|1|true)$/i.test(v)) return 'Ya'; if (/^(tidak|tdk|t|0|false)$/i.test(v)) return 'Tidak'; return ''; })(),
+        merokok: (klaster === 'bbl' || klaster === 'balita') ? '' : (() => { const v = pickField(rowObj, ['merokok', 'rokok']); if (/^(ya|y|iya|merokok|1|true)$/i.test(v)) return 'Ya'; if (/^(tidak|tdk|t|0|false)$/i.test(v)) return 'Tidak'; return ''; })(),
         gigiKaries: (() => { const v = pickField(rowObj, ['gigikaries', 'karies']); if (/^(ya|y|iya|1|true)$/i.test(v)) return 'Ya'; if (/^(tidak|tdk|t|0|false)$/i.test(v)) return 'Tidak'; return ''; })(),
         gigiTanggal: pickField(rowObj, ['gigitanggal']),
         catatan: pickField(rowObj, ['catatan']) || `Impor: ${sheetName}`
@@ -3969,7 +3975,7 @@ function doPost(e) {
       ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: TOTAL_ROWS, c: headers.length - 1 } });
       ws['!cols'] = headers.map(h => ({ wch: Math.max(14, h.length + 3) }));
 
-      // Pasang dropdown Excel (Data Validation) untuk Merokok, Gigi_Karies, Gigi_Tanggal
+      // Pasang dropdown Excel (Data Validation) lengkap sesuai template
       const dvs = [];
       const addListDV = (colName, formulaList) => {
         const idx = headers.indexOf(colName);
@@ -3977,9 +3983,18 @@ function doPost(e) {
         const colLetter = XLSX.utils.encode_col(idx);
         dvs.push({ sqref: `${colLetter}2:${colLetter}${TOTAL_ROWS + 1}`, type: 'list', allowBlank: true, formulas: [formulaList] });
       };
-      if (hasMerokok) addListDV('Merokok', '"Ya,Tidak"');
-      addListDV('Gigi_Karies', '"Ya,Tidak"');
-      addListDV('Gigi_Tanggal', '"Tidak,1,2,3,Lebih"');
+      if (hasMerokok) addListDV('Merokok', '"TIDAK,MEROKOK"');
+      addListDV('Riwayat kanker', '"YA,TIDAK"');
+      addListDV('Gigi_Karies', '"YA,TIDAK"');
+      addListDV('Gigi_Tanggal', '"TIDAK,1,2,3,LEBIH DARI 3"');
+      addListDV('Mata', '"NORMAL,GANGGUAN"');
+      addListDV('Telinga', '"NORMAL,GANGGUAN"');
+      addListDV('TBC', '"CURIGA,TIDAK"');
+      addListDV('Rujuk', '"TIDAK,RUJUK"');
+      addListDV('Pemeriksaan IVA (khusus Wanita)', '"IVA Negatif,IVA Positif,Curiga Kanker"');
+      addListDV('Pemeriksaan Sadanis (khusus wanita)', '"Curiga Kanker,Ditemukan Benjolan,Normal"');
+      addListDV('AKS', '"MANDIRI,RINGAN,SEBAGIAN,TOTAL"');
+      addListDV('SKILAS', '"NORMAL,RUJUK"');
       ws['!dataValidation'] = dvs;
       return ws;
     }
@@ -4007,14 +4022,14 @@ function doPost(e) {
       );
 
       const sDew = buildKlasterSheet(
-        [...baseHead, 'Merokok', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'Sistole', 'Diastole', 'Gula_Darah', 'Kolesterol', 'Mata', 'Telinga', 'Jiwa', 'PUMA', 'TBC', 'Rujuk', 'Catatan'],
-        { Posyandu: 'Pos 80', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Siti Aminah', NIK: '3509236003840003', Alamat: 'Dusun Barat RT 03/02', Merokok: 'Tidak', Riwayat_Penyakit: 'Hipertensi', Riwayat_Penyakit_Saat_Ini: 'Tidak ada', Gigi_Karies: 'Ya', Gigi_Tanggal: '1', BB: 60, TB: 156, LP: 82, Sistole: 124, Diastole: 80, Gula_Darah: 105, Kolesterol: 215, Mata: 'Normal', Telinga: 'Normal', Jiwa: 'Normal', PUMA: 'Normal', TBC: 'Negatif', Rujuk: 'Tidak', Catatan: 'Contoh Dewasa' },
+        [...baseHead, 'Merokok', 'Riwayat_Penyakit', 'Riwayat kanker', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'Sistole', 'Diastole', 'Gula_Darah', 'Kolesterol', 'Mata', 'Telinga', 'Jiwa', 'PUMA', 'TBC', 'Rujuk', 'Pemeriksaan IVA (khusus Wanita)', 'Pemeriksaan Sadanis (khusus wanita)'],
+        { Posyandu: 'Pos 80', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Siti Aminah', NIK: '3509236003840003', Alamat: 'Dusun Barat RT 03/02', Merokok: 'TIDAK', Riwayat_Penyakit: 'Hipertensi', 'Riwayat kanker': 'TIDAK', Gigi_Karies: 'YA', Gigi_Tanggal: 'TIDAK', BB: 60, TB: 156, LP: 82, Sistole: 124, Diastole: 80, Gula_Darah: 105, Kolesterol: 215, Mata: 'NORMAL', Telinga: 'NORMAL', Jiwa: 'Normal', PUMA: 'Curiga', TBC: 'TIDAK', Rujuk: 'TIDAK', 'Pemeriksaan IVA (khusus Wanita)': 'IVA Negatif', 'Pemeriksaan Sadanis (khusus wanita)': 'Normal' },
         true
       );
 
       const sLan = buildKlasterSheet(
-        [...baseHead, 'Merokok', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'Sistole', 'Diastole', 'Gula_Darah', 'Kolesterol', 'Mata', 'Telinga', 'Jiwa', 'PUMA', 'AKS', 'SKILAS', 'TBC', 'Rujuk', 'Catatan'],
-        { Posyandu: 'Pos 92', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Budi Santoso', NIK: '3509241201610004', Alamat: 'Dusun Tengah RT 02/03', Merokok: 'Ya', Riwayat_Penyakit: 'Hipertensi, DM', Riwayat_Penyakit_Saat_Ini: 'Pusing ringan', Gigi_Karies: 'Ya', Gigi_Tanggal: 'Lebih', BB: 62, TB: 165, LP: 88, Sistole: 142, Diastole: 88, Gula_Darah: 132, Kolesterol: 228, Mata: 'Gangguan', Telinga: 'Normal', Jiwa: 'Normal', PUMA: 'Curiga', AKS: 'Mandiri', SKILAS: 'Gangguan', TBC: 'Negatif', Rujuk: 'Ya', Catatan: 'Contoh Lansia' },
+        [...baseHead, 'Merokok', 'Riwayat_Penyakit', 'Riwayat kanker', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'Sistole', 'Diastole', 'Gula_Darah', 'Kolesterol', 'Mata', 'Telinga', 'Jiwa', 'PUMA', 'AKS', 'SKILAS', 'TBC', 'Rujuk', 'Catatan'],
+        { Posyandu: 'Pos 92', Tanggal_Pemeriksaan: '27-12-2026', Nama: 'Budi Santoso', NIK: '3509241201610004', Alamat: 'Dusun Tengah RT 02/03', Merokok: 'TIDAK', Riwayat_Penyakit: 'Hipertensi, DM', 'Riwayat kanker': 'TIDAK', Gigi_Karies: 'YA', Gigi_Tanggal: 'TIDAK', BB: 62, TB: 165, LP: 88, Sistole: 142, Diastole: 88, Gula_Darah: 132, Kolesterol: 228, Mata: 'NORMAL', Telinga: 'NORMAL', Jiwa: 'Normal', PUMA: 'Curiga', AKS: 'MANDIRI', SKILAS: 'NORMAL', TBC: 'TIDAK', Rujuk: 'TIDAK', Catatan: 'Contoh Lansia' },
         true
       );
 
@@ -4074,6 +4089,9 @@ function doPost(e) {
           base.Riwayat_Penyakit_Saat_Ini = r.riwayatPenyakitSaatIni || '-';
           base.Gigi_Karies = r.gigiKaries || '-';
           base.Gigi_Tanggal = r.gigiTanggal || '-';
+          base.Riwayat_Kanker = r.riwayatKanker || '-';
+          base.Pemeriksaan_IVA = r.iva || '-';
+          base.Pemeriksaan_Sadanis = r.sadanis || '-';
           base.Mata = r.mata || '-';
           base.Telinga = r.telinga || '-';
           base.Kesimpulan_Lansia = classifyLansia(r).label || '-';
@@ -4095,12 +4113,12 @@ function doPost(e) {
     function exportCsv() {
       const recs = getFilteredRecords();
       if (!recs.length) { showToast('Tidak ada data untuk diekspor'); return; }
-      const headers = ['Posyandu', 'Tanggal_Pemeriksaan', 'Bulan', 'Klaster', 'Nama', 'NIK', 'Tanggal_Lahir', 'Usia', 'JK', 'Alamat', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Merokok', 'Gigi_Karies', 'Gigi_Tanggal', 'BB', 'TB', 'LP', 'TD', 'Hasil_TD', 'Gula_Darah', 'Hasil_GD', 'Kolesterol', 'Hasil_Kolesterol', 'PPOK', 'Mata', 'Telinga', 'Kesimpulan_Lansia', 'Kelengkapan_%', 'Item_Belum_Lengkap', 'Rujuk', 'Catatan'];
+      const headers = ['Posyandu', 'Tanggal_Pemeriksaan', 'Bulan', 'Klaster', 'Nama', 'NIK', 'Tanggal_Lahir', 'Usia', 'JK', 'Alamat', 'Riwayat_Penyakit', 'Riwayat_Penyakit_Saat_Ini', 'Riwayat_Kanker', 'Merokok', 'Gigi_Karies', 'Gigi_Tanggal', 'Pemeriksaan_IVA', 'Pemeriksaan_Sadanis', 'BB', 'TB', 'LP', 'TD', 'Hasil_TD', 'Gula_Darah', 'Hasil_GD', 'Kolesterol', 'Hasil_Kolesterol', 'PPOK', 'Mata', 'Telinga', 'Kesimpulan_Lansia', 'Kelengkapan_%', 'Item_Belum_Lengkap', 'Rujuk', 'Catatan'];
       const rows = recs.map(r => {
         const comp = getRecordCompleteness(r);
         return [
           getPosyanduById(r.posyanduId).name, r.tanggal || '', r.bulan, KLASTER_META[r.klaster]?.label || r.klaster,
-          r.nama, r.nik || '', r.tanggalLahir || '', r.usia, r.jk === 'L' ? 'LAKI-LAKI' : (r.jk === 'P' ? 'PEREMPUAN' : r.jk), r.alamat || '', r.riwayatPenyakit || '', r.riwayatPenyakitSaatIni || '', r.merokok || '', r.gigiKaries || '', r.gigiTanggal || '', r.bb ?? '', r.tb ?? '', r.lp ?? '',
+          r.nama, r.nik || '', r.tanggalLahir || '', r.usia, r.jk === 'L' ? 'LAKI-LAKI' : (r.jk === 'P' ? 'PEREMPUAN' : r.jk), r.alamat || '', r.riwayatPenyakit || '', r.riwayatPenyakitSaatIni || '', r.riwayatKanker || '', r.merokok || '', r.gigiKaries || '', r.gigiTanggal || '', r.iva || '', r.sadanis || '', r.bb ?? '', r.tb ?? '', r.lp ?? '',
           (r.sistole && r.diastole) ? `${r.sistole}/${r.diastole}` : '', classifyTD(r).label, r.gdVal ?? '', classifyGD(r).label, r.kolesterol ?? '', classifyKolesterol(r).label, r.pumaStatus || '',
           r.mata || '', r.telinga || '', classifyLansia(r).label,
           comp.pct, comp.missItems.join('; '), r.rujuk ? 'Ya' : 'Tidak', r.catatan || ''
