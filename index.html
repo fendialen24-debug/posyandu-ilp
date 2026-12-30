@@ -1045,7 +1045,7 @@
           </div>
           <div class="bg-white/15 backdrop-blur border border-white/25 rounded-2xl px-4 py-3 min-w-[180px] shrink-0">
             <div class="flex items-baseline justify-between gap-2">
-              <span class="text-[11px] font-medium text-pink-100">Capaian vs Target</span>
+              <span class="text-[11px] font-medium text-pink-100">Capaian vs Penduduk</span>
               <span id="pkgHeroPct" class="text-2xl font-extrabold text-white">0%</span>
             </div>
             <div class="w-full h-2 bg-white/25 rounded-full mt-2 overflow-hidden">
@@ -1056,7 +1056,7 @@
       </div>
 
       <!-- 4 KPI Cards -->
-      <div id="pkgSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      <div id="pkgSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
 
       <!-- Target & Capaian per 5 Klaster Usia -->
       <div class="bg-white border border-pink-100 rounded-2xl p-4 sm:p-5 shadow-sm">
@@ -1070,12 +1070,47 @@
               <p id="pkgTargetPeriodNote" class="text-[11px] text-slate-400">Basis Tahunan (Target Penuh)</p>
             </div>
           </div>
-          <div class="inline-flex p-1 bg-pink-50 border border-pink-200 rounded-xl gap-1 self-start sm:self-auto">
+          <div class="inline-flex flex-wrap p-1 bg-pink-50 border border-pink-200 rounded-xl gap-1 self-start sm:self-auto">
+            <button type="button" data-pkg-tperiod="harian" class="pkg-tperiod-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-brand-800 transition-colors">Harian</button>
             <button type="button" data-pkg-tperiod="mingguan" class="pkg-tperiod-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-brand-800 transition-colors">Mingguan</button>
             <button type="button" data-pkg-tperiod="bulanan" class="pkg-tperiod-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-brand-800 transition-colors">Bulanan</button>
             <button type="button" data-pkg-tperiod="tahunan" class="pkg-tperiod-btn px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-colors">Tahunan</button>
           </div>
         </div>
+
+        <!-- Setting Manual Target 1 Tahun Khusus PKG (Terpisah dari Menu Target Sasaran) -->
+        <div class="mb-3 p-3 rounded-xl bg-pink-50/60 border border-pink-200/80 flex flex-wrap items-end gap-2">
+          <div class="w-full sm:w-auto sm:mr-2">
+            <p class="text-[11px] font-bold text-brand-900">Target Manual 1 Tahun (Khusus PKG)</p>
+            <p class="text-[10px] text-slate-500">Terpisah dari menu Target Sasaran</p>
+          </div>
+          <div>
+            <label for="pkgManTgtBbl" class="block text-[10px] font-semibold text-pink-800 mb-0.5">BBL</label>
+            <input type="number" min="0" id="pkgManTgtBbl" class="w-16 rounded-lg border border-pink-200 bg-white px-2 py-1 text-xs font-bold text-center focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="pkgManTgtBalita" class="block text-[10px] font-semibold text-amber-800 mb-0.5">Balita</label>
+            <input type="number" min="0" id="pkgManTgtBalita" class="w-16 rounded-lg border border-amber-200 bg-white px-2 py-1 text-xs font-bold text-center focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="pkgManTgtRemaja" class="block text-[10px] font-semibold text-indigo-800 mb-0.5">Remaja</label>
+            <input type="number" min="0" id="pkgManTgtRemaja" class="w-16 rounded-lg border border-indigo-200 bg-white px-2 py-1 text-xs font-bold text-center focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="pkgManTgtDewasa" class="block text-[10px] font-semibold text-sky-800 mb-0.5">Dewasa</label>
+            <input type="number" min="0" id="pkgManTgtDewasa" class="w-16 rounded-lg border border-sky-200 bg-white px-2 py-1 text-xs font-bold text-center focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="pkgManTgtLansia" class="block text-[10px] font-semibold text-teal-800 mb-0.5">Lansia</label>
+            <input type="number" min="0" id="pkgManTgtLansia" class="w-16 rounded-lg border border-teal-200 bg-white px-2 py-1 text-xs font-bold text-center focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+          </div>
+          <div class="pl-2 border-l border-pink-200">
+            <label for="pkgManTgtPenduduk" class="block text-[10px] font-bold text-brand-900 mb-0.5">Jumlah Penduduk</label>
+            <input type="number" min="0" id="pkgManTgtPenduduk" placeholder="0" class="w-24 rounded-lg border border-brand-300 bg-white px-2 py-1 text-xs font-bold text-brand-900 text-center focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <button type="button" id="btnSavePkgManTargets" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors">Simpan Target PKG</button>
+        </div>
+
         <div id="pkgKlasterSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
       </div>
 
@@ -1679,6 +1714,7 @@ function doPost(e) {
     // KONFIGURASI 5 KLASTER SESUAI KARTU BANTU POSYANDU ILP / ILM MODIV
     // =========================================================================
     const STORAGE_KEY = 'sim_posyandu_ilp_43pos_v5';
+    const PKG_TARGETS_KEY = 'sim_posyandu_pkg_targets_v1';
 
     const MONTHS = [
       { key: '2026-10', label: 'Oktober 2026', short: 'Okt' },
@@ -1908,6 +1944,7 @@ function doPost(e) {
       searchPkg: '',
       filterPkgStatus: 'ALL',
       pkgTargetPeriod: 'tahunan',
+      pkgTargets: null,
       pkgPetugasMode: 'harian',
       pkgPetugasDate: new Date().toISOString().slice(0, 10),
       pkgPetugasMonth: new Date().toISOString().slice(0, 7),
@@ -2801,6 +2838,47 @@ function doPost(e) {
       }
     }
 
+    function getPkgManualTargets() {
+      if (state.pkgTargets) return state.pkgTargets;
+      try {
+        const raw = localStorage.getItem(PKG_TARGETS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.pkgTargets = {
+            bbl: Math.max(0, Number(parsed.bbl) || 0),
+            balita: Math.max(0, Number(parsed.balita) || 0),
+            remaja: Math.max(0, Number(parsed.remaja) || 0),
+            dewasa: Math.max(0, Number(parsed.dewasa) || 0),
+            lansia: Math.max(0, Number(parsed.lansia) || 0),
+            penduduk: Math.max(0, Number(parsed.penduduk) || 0)
+          };
+          return state.pkgTargets;
+        }
+      } catch (e) {}
+      // Nilai awal mengikuti ringkasan saat ini, setelah disimpan terpisah penuh dari menu Target Sasaran
+      state.pkgTargets = {
+        bbl: getTargetSasaran('ALL', 'bbl'),
+        balita: getTargetSasaran('ALL', 'balita'),
+        remaja: getTargetSasaran('ALL', 'remaja'),
+        dewasa: getTargetSasaran('ALL', 'dewasa'),
+        lansia: getTargetSasaran('ALL', 'lansia'),
+        penduduk: 0
+      };
+      return state.pkgTargets;
+    }
+
+    function savePkgManualTargets(obj) {
+      state.pkgTargets = {
+        bbl: Math.max(0, Number(obj.bbl) || 0),
+        balita: Math.max(0, Number(obj.balita) || 0),
+        remaja: Math.max(0, Number(obj.remaja) || 0),
+        dewasa: Math.max(0, Number(obj.dewasa) || 0),
+        lansia: Math.max(0, Number(obj.lansia) || 0),
+        penduduk: Math.max(0, Number(obj.penduduk) || 0)
+      };
+      try { localStorage.setItem(PKG_TARGETS_KEY, JSON.stringify(state.pkgTargets)); } catch (e) {}
+    }
+
     function getPkgStatusNorm(r) {
       const v = String(r.pkgStatus || '').trim().toLowerCase();
       if (v === 'selesai') return 'Selesai';
@@ -2823,6 +2901,31 @@ function doPost(e) {
 
     function renderPkgKlasterGridOnly(allRecs) {
       const periodMode = state.pkgTargetPeriod || 'tahunan';
+      const pkgTgt = getPkgManualTargets();
+
+      // Sinkronkan input target manual PKG (jika sedang tidak diketik)
+      const activeId = document.activeElement?.id || '';
+      if (!activeId.startsWith('pkgManTgt')) {
+        if (document.getElementById('pkgManTgtBbl')) document.getElementById('pkgManTgtBbl').value = pkgTgt.bbl;
+        if (document.getElementById('pkgManTgtBalita')) document.getElementById('pkgManTgtBalita').value = pkgTgt.balita;
+        if (document.getElementById('pkgManTgtRemaja')) document.getElementById('pkgManTgtRemaja').value = pkgTgt.remaja;
+        if (document.getElementById('pkgManTgtDewasa')) document.getElementById('pkgManTgtDewasa').value = pkgTgt.dewasa;
+        if (document.getElementById('pkgManTgtLansia')) document.getElementById('pkgManTgtLansia').value = pkgTgt.lansia;
+        if (document.getElementById('pkgManTgtPenduduk')) document.getElementById('pkgManTgtPenduduk').value = pkgTgt.penduduk || 0;
+      }
+
+      document.getElementById('btnSavePkgManTargets').addEventListener('click', () => {
+        savePkgManualTargets({
+          bbl: document.getElementById('pkgManTgtBbl').value,
+          balita: document.getElementById('pkgManTgtBalita').value,
+          remaja: document.getElementById('pkgManTgtRemaja').value,
+          dewasa: document.getElementById('pkgManTgtDewasa').value,
+          lansia: document.getElementById('pkgManTgtLansia').value,
+          penduduk: document.getElementById('pkgManTgtPenduduk').value
+        });
+        renderPkgTab();
+        showToast('Target manual 1 tahun khusus PKG disimpan');
+      });
       document.querySelectorAll('.pkg-tperiod-btn').forEach(btn => {
         const active = btn.dataset.pkgTperiod === periodMode;
         btn.className = active
@@ -2831,22 +2934,25 @@ function doPost(e) {
       });
       const periodNoteEl = document.getElementById('pkgTargetPeriodNote');
       const nowDate = new Date();
-      const thisMonthKey = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, '0')}`;
+      const todayKey = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, '0')}-${String(nowDate.getDate()).padStart(2, '0')}`;
+      const thisMonthKey = todayKey.slice(0, 7);
       const sevenDaysAgo = new Date(nowDate.getTime() - 6 * 86400000);
       const sevenDaysAgoKey = `${sevenDaysAgo.getFullYear()}-${String(sevenDaysAgo.getMonth() + 1).padStart(2, '0')}-${String(sevenDaysAgo.getDate()).padStart(2, '0')}`;
 
       if (periodNoteEl) {
-        periodNoteEl.textContent = periodMode === 'mingguan'
-          ? 'Basis Mingguan (Target Tahunan ÷ 52 · input 7 hari terakhir)'
-          : periodMode === 'bulanan'
-            ? `Basis Bulanan (Target Tahunan ÷ 12 · bulan ${thisMonthKey})`
-            : 'Basis Tahunan (Target Penuh dari menu Target Sasaran)';
+        periodNoteEl.textContent = periodMode === 'harian'
+          ? `Basis Harian (Target PKG ÷ 365 · hari ini ${todayKey})`
+          : periodMode === 'mingguan'
+            ? 'Basis Mingguan (Target PKG ÷ 52 · input 7 hari terakhir)'
+            : periodMode === 'bulanan'
+              ? `Basis Bulanan (Target PKG ÷ 12 · bulan ${thisMonthKey})`
+              : 'Basis Tahunan (Target Manual 1 Tahun Khusus PKG)';
       }
 
       const pkgKGrid = document.getElementById('pkgKlasterSummaryGrid');
       if (!pkgKGrid) return;
 
-      // Single-pass aggregation (super ringan untuk ribuan baris)
+      // Single-pass aggregation
       const stats = {};
       Object.keys(KLASTER_META).forEach(k => { stats[k] = { selesai: 0, siap: 0 }; });
       for (let i = 0; i < allRecs.length; i++) {
@@ -2860,9 +2966,12 @@ function doPost(e) {
           else if (periodMode === 'bulanan') {
             const d = getRecordPkgDate(r);
             if ((d && d.slice(0, 7) === thisMonthKey) || r.bulan === thisMonthKey) stObj.selesai++;
-          } else {
+          } else if (periodMode === 'mingguan') {
             const d = getRecordPkgDate(r);
             if (d && d >= sevenDaysAgoKey) stObj.selesai++;
+          } else if (periodMode === 'harian') {
+            const d = getRecordPkgDate(r);
+            if (d === todayKey) stObj.selesai++;
           }
         }
       }
@@ -2871,26 +2980,40 @@ function doPost(e) {
         const meta = KLASTER_META[kKey];
         const kSelesai = stats[kKey].selesai;
         const kSiap = stats[kKey].siap;
-        const rawTarget = getTargetSasaran('ALL', kKey);
-        const kTarget = periodMode === 'mingguan'
-          ? (rawTarget > 0 ? Math.ceil(rawTarget / 52) : 0)
-          : periodMode === 'bulanan'
-            ? (rawTarget > 0 ? Math.ceil(rawTarget / 12) : 0)
-            : rawTarget;
+        const rawTarget = Number(pkgTgt[kKey]) || 0;
+        const kTarget = periodMode === 'harian'
+          ? (rawTarget > 0 ? Math.ceil(rawTarget / 365) : 0)
+          : periodMode === 'mingguan'
+            ? (rawTarget > 0 ? Math.ceil(rawTarget / 52) : 0)
+            : periodMode === 'bulanan'
+              ? (rawTarget > 0 ? Math.ceil(rawTarget / 12) : 0)
+              : rawTarget;
+
         const kPct = kTarget > 0 ? Math.min(100, Math.round((kSelesai / kTarget) * 100)) : 0;
+        const kurang = Math.max(0, kTarget - kSelesai);
+        const notMet = kTarget > 0 && kSelesai < kTarget;
+        const met = kTarget > 0 && kSelesai >= kTarget;
+
+        const statusInfo = notMet
+          ? `<div class="mt-2 px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[10px] font-semibold text-rose-700 leading-tight">⚠ Belum tercapai — kurang ${kurang.toLocaleString('id-ID')} sasaran</div>`
+          : met
+            ? `<div class="mt-2 px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700 leading-tight">✓ Target ${periodMode} tercapai</div>`
+            : `<div class="mt-2 px-2 py-1 rounded-lg bg-slate-100 text-[10px] text-slate-500 leading-tight">Atur target PKG klaster ini</div>`;
+
         return `
-          <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-2.5">
+          <div class="rounded-xl p-2.5 border ${notMet ? 'bg-rose-50/30 border-rose-200' : met ? 'bg-emerald-50/30 border-emerald-200' : 'bg-slate-50/70 border-slate-200'}">
             <div class="flex items-center justify-between gap-1 mb-1">
               <span class="text-[11px] font-bold text-slate-900 truncate">${meta.label}</span>
               <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full border ${meta.badge}">${kPct}%</span>
             </div>
             <div class="flex items-baseline justify-between mt-1">
-              <span class="text-base font-bold text-slate-900">${kSelesai}<span class="text-[11px] font-normal text-slate-500"> / ${kTarget}</span></span>
+              <span class="text-base font-bold text-slate-900">${kSelesai.toLocaleString('id-ID')}<span class="text-[11px] font-normal text-slate-500"> / ${kTarget.toLocaleString('id-ID')}</span></span>
               <span class="text-[10px] font-medium text-emerald-700">Siap: ${kSiap}</span>
             </div>
             <div class="w-full h-1.5 bg-slate-200 rounded-full mt-1.5 overflow-hidden">
-              <div class="h-full rounded-full" style="width:${kPct}%; background:${meta.bar}"></div>
+              <div class="h-full rounded-full" style="width:${kPct}%; background:${notMet ? '#e11d48' : meta.bar}"></div>
             </div>
+            ${statusInfo}
           </div>
         `;
       }).join('');
@@ -2905,34 +3028,28 @@ function doPost(e) {
       const belum = allRecs.filter(r => getPkgStatusNorm(r) === 'Belum').length;
       const diproses = allRecs.filter(r => getPkgStatusNorm(r) === 'Belum' && r.pkgClaimedBy).length;
       const siapAmbil = belum - diproses;
-      const totalTargetPkg = getTargetSasaran('ALL', 'ALL');
-      const pctTargetPkg = totalTargetPkg > 0 ? Math.min(100, Math.round((selesai / totalTargetPkg) * 100)) : 0;
+      const pkgManObj = getPkgManualTargets();
+      const jmlPenduduk = Number(pkgManObj.penduduk) || 0;
+      const pctPendudukRaw = jmlPenduduk > 0 ? Math.min(100, (selesai / jmlPenduduk) * 100) : 0;
+      const pctPendudukLabel = jmlPenduduk > 0
+        ? (pctPendudukRaw > 0 && pctPendudukRaw < 1 ? pctPendudukRaw.toFixed(2) : pctPendudukRaw.toFixed(1).replace(/\.0$/, ''))
+        : '0';
       const pctMasuk = allRecs.length ? Math.round((selesai / allRecs.length) * 100) : 0;
 
       const heroPctEl = document.getElementById('pkgHeroPct');
       const heroBarEl = document.getElementById('pkgHeroBar');
-      if (heroPctEl) heroPctEl.textContent = `${pctTargetPkg}%`;
-      if (heroBarEl) heroBarEl.style.width = `${pctTargetPkg}%`;
+      if (heroPctEl) heroPctEl.textContent = `${pctPendudukLabel}%`;
+      if (heroBarEl) heroBarEl.style.width = `${pctPendudukRaw}%`;
 
       document.getElementById('pkgSummaryCards').innerHTML = `
         <div class="bg-white border border-emerald-200 border-t-4 border-t-emerald-500 rounded-2xl p-4 shadow-sm flex items-start justify-between gap-2">
           <div>
             <p class="text-[11px] font-semibold text-slate-500">Selesai PKG</p>
-            <p class="text-2xl font-extrabold text-emerald-700 mt-1">${selesai}<span class="text-xs font-medium text-slate-400"> / ${totalTargetPkg}</span></p>
-            <p class="text-[11px] text-emerald-700/80 mt-0.5 font-medium">${pctTargetPkg}% dari target · ${pctMasuk}% data masuk</p>
+            <p class="text-2xl font-extrabold text-emerald-700 mt-1">${selesai.toLocaleString('id-ID')}<span class="text-xs font-medium text-slate-400"> / ${jmlPenduduk.toLocaleString('id-ID')}</span></p>
+            <p class="text-[11px] text-emerald-700/80 mt-0.5 font-medium">${jmlPenduduk > 0 ? `${pctPendudukLabel}% dari penduduk` : 'Isi Jumlah Penduduk'} · ${pctMasuk}% data masuk</p>
           </div>
           <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-          </span>
-        </div>
-        <div class="bg-white border border-amber-200 border-t-4 border-t-amber-500 rounded-2xl p-4 shadow-sm flex items-start justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-semibold text-slate-500">Belum PKG</p>
-            <p class="text-2xl font-extrabold text-amber-600 mt-1">${belum}</p>
-            <p class="text-[11px] text-slate-600 mt-0.5">Siap: <strong>${siapAmbil}</strong> · Proses: ${diproses}</p>
-          </div>
-          <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-            <i data-lucide="clock" class="w-5 h-5"></i>
           </span>
         </div>
         <div class="bg-white border border-rose-200 border-t-4 border-t-rose-500 rounded-2xl p-4 shadow-sm flex items-start justify-between gap-2">
