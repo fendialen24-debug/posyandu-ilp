@@ -4492,7 +4492,21 @@ function doPost(e) {
         if (e.dataTransfer.files.length) handleExcelFile(e.dataTransfer.files[0]);
       });
 
-      document.getElementById('btnDownloadTemplate').addEventListener('click', downloadTemplateXlsx);
+      const DRIVE_TEMPLATE_URL = 'https://docs.google.com/spreadsheets/d/1FizmMM1_j6bbUT6tg2yNSo_JjGrZ4MQ-/export?format=xlsx';
+      document.getElementById('btnDownloadTemplate').addEventListener('click', () => {
+        if (DRIVE_TEMPLATE_URL) {
+          const a = document.createElement('a');
+          a.href = DRIVE_TEMPLATE_URL;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Mengunduh Template .xlsx asli dari Google Drive (lengkap dengan dropdown)');
+        } else {
+          downloadTemplateXlsx();
+        }
+      });
       const rePreviewImport = () => {
         if (state.importBuffer.length) {
           const cleaned = state.importBuffer.map(({ _dupReason, _action, ...rest }) => rest);
